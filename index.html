@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Oficial Integral de Cirugía Oral (110 Preguntas + Casos Clínicos) — USAM</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --uam-wine: #6b1d3a;
+      --uam-wine-dark: #4c1228;
+      --uam-teal: #155e75;
+      --uam-amber: #b45309;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 90px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stat-pill span {
+      color: var(--uam-wine);
+      font-weight: 800;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--uam-wine-dark) 0%, var(--uam-wine) 55%, var(--uam-teal) 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 28px;
+      box-shadow: 0 12px 28px rgba(76, 18, 40, 0.18);
+      margin-bottom: 22px;
+    }
+
+    .hero-univ {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      opacity: 0.92;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.93;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .hero-tag {
+      background: rgba(255,255,255,0.16);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select, input[type="text"] {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .section-divider {
+      margin: 34px 0 18px;
+      padding: 16px 20px;
+      background: #fffbeb;
+      border-left: 6px solid var(--uam-amber);
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-divider h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      color: #78350f;
+    }
+
+    .section-divider p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #92400e;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.is-case {
+      border-left: 5px solid var(--uam-teal);
+    }
+
+    .q-card.is-open {
+      border-left: 5px solid var(--uam-amber);
+    }
+
+    .q-card.is-correct {
+      border: 2px solid var(--ok-border);
+      background: #fcfffd;
+    }
+
+    .q-card.is-incorrect {
+      border: 2px solid var(--err-border);
+      background: #fffcfc;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--uam-teal);
+      background: #e0f2fe;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-badge.case-badge {
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    .q-badge.open-badge {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .q-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    .q-figure {
+      margin: 14px 0 16px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .q-figure figcaption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+
+    .opt-item:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .opt-item input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--uam-wine);
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+
+    .opt-letter {
+      font-weight: 800;
+      color: var(--uam-wine);
+      min-width: 22px;
+    }
+
+    .opt-item.opt-right {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .opt-item.opt-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    textarea.open-input {
+      width: 100%;
+      min-height: 115px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    textarea.open-input:focus {
+      outline: none;
+      border-color: var(--uam-wine);
+      box-shadow: 0 0 0 3px rgba(107, 29, 58, 0.12);
+    }
+
+    .open-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .kw-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .kw-pill {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .kw-hit {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .kw-miss {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      display: none;
+      white-space: pre-line;
+    }
+
+    .explanation-box.visible { display: block; }
+
+    .explanation-box.ok {
+      background: var(--ok-bg);
+      border-left: 5px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .explanation-box.err {
+      background: var(--err-bg);
+      border-left: 5px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    .explanation-box.model-ans {
+      background: #f0f9ff;
+      border-left: 5px solid var(--uam-teal);
+      color: #0c4a6e;
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-wine { background: var(--uam-wine); color: #fff; }
+    .btn-wine:hover { background: var(--uam-wine-dark); }
+    .btn-teal { background: var(--uam-teal); color: #fff; }
+    .btn-amber { background: var(--uam-amber); color: #fff; }
+    .btn-light { background: #e2e8f0; color: var(--text); }
+    .btn-light:hover { background: #cbd5e1; }
+
+    #summary-modal {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--uam-wine);
+      border-radius: 16px;
+      padding: 26px;
+      margin: 24px 0;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    #summary-modal.visible { display: block; }
+
+    .grade-display {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--uam-wine);
+      margin: 6px 0;
+    }
+
+    .hidden-card { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="stat-pill">Opción Múltiple: <span id="stat-answered">0</span> / 100</div>
+      <div class="stat-pill">Aciertos OM: <span id="stat-correct">0</span></div>
+      <div class="stat-pill">Abiertas Evaluadas: <span id="stat-open">0</span> / 10</div>
+      <div class="stat-pill">Nota Global (10.0): <span id="stat-grade">0.00</span></div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn-wine" id="btn-grade-all">Calificar Todo el Examen</button>
+      <button type="button" class="btn-teal" id="btn-shuffle">Mezclar Preguntas y Literales</button>
+      <button type="button" class="btn-light" id="btn-reset">Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-univ">Universidad Salvadoreña Alberto Masferrer (USAM) • Facultad de Cirugía Dental</div>
+      <h1>Simulador Oficial de Cirugía Oral — 110 Preguntas</h1>
+      <p>Banco actualizado basado 100% en las diapositivas de cátedra: Cicatrización, Suturas, Instrumental, Colgajos, Odontosección, Dientes Retenidos, Pacientes Sistémicos (ASA/Umbrales), Dolor Neuropático (Neuralgia del Trigémino) e Infecciones Odontogénicas y Antibióticos.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">88 Preguntas Teóricas (a, b, c, d)</span>
+        <span class="hero-tag">12 Casos Clínicos de Selección Múltiple</span>
+        <span class="hero-tag">10 Preguntas de Respuesta Abierta / Desarrollo</span>
+      </div>
+    </header>
+
+    <div class="controls-panel">
+      <div class="filter-group">
+        <label for="topic-filter" style="font-weight:600; font-size:0.88rem;">Filtrar sección:</label>
+        <select id="topic-filter">
+          <option value="ALL">Todas las preguntas (110)</option>
+          <option value="ONLY_CASES">Solo Casos Clínicos (Selección Múltiple + Abiertos)</option>
+          <option value="ONLY_OPEN">Solo Preguntas de Respuesta Abierta (10)</option>
+        </select>
+        <input type="text" id="search-input" placeholder="Buscar palabra clave..." />
+      </div>
+      <label class="toggle-label">
+        <input type="checkbox" id="instant-mode" checked />
+        Retroalimentación inmediata al marcar literal
+      </label>
+    </div>
+
+    <div id="summary-modal" aria-live="polite">
+      <div style="font-size:0.85rem; text-transform:uppercase; font-weight:700; color:var(--muted);">Resultado Oficial de Evaluación Integral</div>
+      <div class="grade-display" id="final-grade-text">0.00 / 10.00</div>
+      <div id="final-stats-text" style="font-weight:600; margin-bottom:8px;"></div>
+      <p id="final-feedback-text" style="margin:0; color:var(--muted);"></p>
+    </div>
+
+    <main id="questions-container"></main>
+
+    <section class="section-divider" id="open-section-header">
+      <h2>Parte II: Preguntas de Respuesta Abierta y Análisis Clínico (10 Preguntas)</h2>
+      <p>Redacta tu respuesta completa con terminología quirúrgica y pulsa <strong>"Evaluar Respuesta Abierta"</strong> para verificar automáticamente los conceptos clave obligatorios y comparar con la respuesta modelo de cátedra.</p>
+    </section>
+
+    <section id="open-questions-container"></section>
+  </div>
+
+  <script>
+    const ILLUSTRATIONS = {
+      aguja: `
+        <svg width="420" height="190" viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="180" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <!-- Cuerda / Chord length -->
+          <line x1="95" y1="30" x2="325" y2="30" stroke="#475569" stroke-width="1.5"/>
+          <line x1="95" y1="22" x2="95" y2="38" stroke="#475569" stroke-width="1.5"/>
+          <line x1="325" y1="22" x2="325" y2="38" stroke="#475569" stroke-width="1.5"/>
+          <text x="210" y="23" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e293b">Chord length (Longitud de cuerda)</text>
+          <!-- Cuerpo curvo de la aguja -->
+          <path d="M 95 55 C 95 145, 325 145, 325 55" fill="none" stroke="#64748b" stroke-width="11" stroke-linecap="butt"/>
+          <path d="M 95 55 C 95 145, 325 145, 325 55" fill="none" stroke="#cbd5e1" stroke-width="5"/>
+          <!-- Punta afilada -->
+          <polygon points="95,43 90,58 100,58" fill="#334155"/>
+          <!-- Swaged end -->
+          <circle cx="325" cy="58" r="15" fill="none" stroke="#b91c1c" stroke-width="2"/>
+          <line x1="325" y1="43" x2="325" y2="15" stroke="#0f172a" stroke-width="3"/>
+          <!-- Etiquetas -->
+          <text x="42" y="45" font-size="11" font-weight="bold" fill="#0f172a">Punta</text>
+          <text x="25" y="58" font-size="10" fill="#475569">(Needle point)</text>
+          <line x1="72" y1="48" x2="90" y2="52" stroke="#475569" stroke-width="1"/>
+          <text x="155" y="96" font-size="11" font-weight="bold" fill="#0f172a">Cuerpo (Body)</text>
+          <text x="242" y="72" font-size="11" font-weight="bold" fill="#b91c1c">Base / Swaged end</text>
+          <text x="242" y="85" font-size="10" fill="#475569">(press-fit)</text>
+          <path d="M 85 135 Q 210 175 335 135" fill="none" stroke="#64748b" stroke-width="1.2"/>
+          <text x="210" y="170" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e293b">Needle length (Longitud total de la aguja)</text>
+        </svg>
+        <figcaption>Figura 1. Anatomía estructural de la aguja quirúrgica (Base, Cuerpo y Punta).</figcaption>
+      `,
+      sutura_continua: `
+        <svg width="420" height="165" viewBox="0 0 420 165" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="155" rx="8" fill="#fff1f2" stroke="#fecdd3"/>
+          <!-- Tejido gingival -->
+          <rect x="30" y="30" width="360" height="105" rx="14" fill="#fda4af" stroke="#e11d48" stroke-width="1.5"/>
+          <!-- Línea de incisión horizontal -->
+          <line x1="55" y1="82" x2="365" y2="82" stroke="#881337" stroke-width="2.5"/>
+          <!-- Nudo inicial -->
+          <circle cx="65" cy="68" r="4.5" fill="#0f172a"/>
+          <line x1="65" y1="68" x2="50" y2="55" stroke="#0f172a" stroke-width="2"/>
+          <line x1="65" y1="68" x2="52" y2="75" stroke="#0f172a" stroke-width="2"/>
+          <!-- Lazadas oblicuas continuas -->
+          <line x1="65" y1="68" x2="95" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="95" y1="68" x2="125" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="125" y1="68" x2="155" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="155" y1="68" x2="185" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="185" y1="68" x2="215" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="215" y1="68" x2="245" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="245" y1="68" x2="275" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="275" y1="68" x2="305" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="305" y1="68" x2="335" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+          <!-- Nudo final -->
+          <circle cx="335" cy="96" r="4.5" fill="#0f172a"/>
+          <line x1="335" y1="96" x2="352" y2="108" stroke="#0f172a" stroke-width="2"/>
+          <text x="210" y="150" font-size="11" font-weight="bold" text-anchor="middle" fill="#881337">Incisión amplia en reborde alveolar desdentado (Separación 2–3 mm entre lazadas)</text>
+        </svg>
+        <figcaption>Figura 2. Esquema clínico de síntesis sobre reborde extenso tras regularización ósea.</figcaption>
+      `,
+      reparacion_herida: `
+        <svg width="420" height="165" viewBox="0 0 420 165" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="155" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+          <!-- Dientes vecinos -->
+          <rect x="45" y="35" width="65" height="95" rx="18" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+          <rect x="310" y="35" width="65" height="95" rx="18" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+          <!-- Alveolo con esponja hemostática -->
+          <ellipse cx="210" cy="82" rx="78" ry="42" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <ellipse cx="210" cy="82" rx="52" ry="26" fill="#fca5a5" stroke="#b91c1c" stroke-dasharray="4 3"/>
+          <!-- Hilo de sutura cruzado asegurando el alveolo -->
+          <line x1="145" y1="48" x2="275" y2="116" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="275" y1="48" x2="145" y2="116" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="145" cy="116" r="4.5" fill="#0f172a"/>
+          <text x="210" y="148" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e293b">Alveolo postextracción con agente hemostático y sutura de contención</text>
+        </svg>
+        <figcaption>Figura 3. Reparación de la herida postextracción.</figcaption>
+      `,
+      colgajo_triangular: `
+        <svg width="420" height="185" viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="175" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <!-- Dientes anteriores -->
+          <rect x="85" y="115" width="45" height="52" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5"/>
+          <rect x="132" y="115" width="45" height="52" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5"/>
+          <rect x="179" y="115" width="45" height="52" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5"/>
+          <rect x="226" y="115" width="45" height="52" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5"/>
+          <rect x="273" y="115" width="45" height="52" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5"/>
+          <!-- Hueso expuesto -->
+          <polygon points="132,115 273,115 273,45 155,45" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <!-- Colgajo levantado hacia arriba-izquierda -->
+          <polygon points="155,45 273,45 190,18" fill="#f472b6" stroke="#9d174d" stroke-width="2"/>
+          <!-- Descarga vertical única (oblicua) -->
+          <line x1="132" y1="115" x2="155" y2="45" stroke="#dc2626" stroke-width="3"/>
+          <!-- Incisión horizontal sulcular -->
+          <line x1="132" y1="115" x2="273" y2="115" stroke="#dc2626" stroke-width="3"/>
+          <text x="210" y="14" font-size="11" font-weight="bold" text-anchor="middle" fill="#9d174d">Incisión horizontal + UNA sola descarga vertical oblicua</text>
+        </svg>
+        <figcaption>Figura 4. Diseño geométrico del colgajo levantado (esquema de cátedra).</figcaption>
+      `,
+      colgajo_trapezoidal: `
+        <svg width="420" height="185" viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="175" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <!-- Dientes anteriores -->
+          <rect x="85" y="115" width="45" height="52" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5"/>
+          <rect x="132" y="115" width="45" height="52" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5"/>
+          <rect x="179" y="115" width="45" height="52" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5"/>
+          <rect x="226" y="115" width="45" height="52" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5"/>
+          <rect x="273" y="115" width="45" height="52" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5"/>
+          <!-- Hueso expuesto -->
+          <polygon points="150,115 255,115 280,45 125,45" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <!-- Colgajo retraído hacia fondo de vestíbulo -->
+          <polygon points="125,45 280,45 268,20 137,20" fill="#f472b6" stroke="#9d174d" stroke-width="2"/>
+          <!-- Dos descargas oblicuas divergentes hacia apical -->
+          <line x1="150" y1="115" x2="125" y2="45" stroke="#dc2626" stroke-width="3"/>
+          <line x1="255" y1="115" x2="280" y2="45" stroke="#dc2626" stroke-width="3"/>
+          <line x1="150" y1="115" x2="255" y2="115" stroke="#dc2626" stroke-width="3"/>
+          <text x="210" y="14" font-size="11" font-weight="bold" text-anchor="middle" fill="#9d174d">Base apical más ancha + DOS descargas verticales oblicuas</text>
+        </svg>
+        <figcaption>Figura 5. Diseño de colgajo de doble incisión vertical divergente.</figcaption>
+      `,
+      torus: `
+        <svg width="420" height="165" viewBox="0 0 420 165" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="155" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <!-- Reborde mandibular en herradura -->
+          <path d="M 110 30 Q 110 135 210 135 Q 310 135 310 30" fill="none" stroke="#fda4af" stroke-width="26" stroke-linecap="round"/>
+          <!-- Masas óseas exofíticas linguales bilaterales -->
+          <ellipse cx="155" cy="82" rx="22" ry="30" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <ellipse cx="265" cy="82" rx="22" ry="30" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <!-- Frenillo lingual central -->
+          <line x1="210" y1="95" x2="210" y2="125" stroke="#e11d48" stroke-width="2.5"/>
+          <text x="210" y="55" font-size="11" font-weight="bold" text-anchor="middle" fill="#92400e">Exostosis óseas bilaterales en tabla lingual mandibular</text>
+          <text x="210" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#065f46">Secuencia: Inicial → Exposición quirúrgica → Cicatrización</text>
+        </svg>
+        <figcaption>Figura 6. Caso clínico de cirugía preprotésica mandibular.</figcaption>
+      `,
+      objetivo_sutura: `
+        <svg width="420" height="165" viewBox="0 0 420 165" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="155" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+          <!-- Molar -->
+          <rect x="170" y="25" width="80" height="65" rx="16" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+          <!-- Hueso y encía -->
+          <rect x="120" y="88" width="180" height="45" rx="8" fill="#fda4af" stroke="#be123c" stroke-width="1.5"/>
+          <!-- Hilo rodeando cuello y colgajo -->
+          <path d="M 145 98 Q 210 78 275 98" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="145" y1="98" x2="115" y2="40" stroke="#0f172a" stroke-width="2"/>
+          <line x1="145" y1="98" x2="165" y2="40" stroke="#0f172a" stroke-width="2"/>
+          <text x="210" y="148" font-size="11" font-weight="bold" text-anchor="middle" fill="#9a3412">Posicionamiento y aseguramiento del colgajo al reborde</text>
+        </svg>
+        <figcaption>Figura 7. Esquema del objetivo primordial de la sutura dental.</figcaption>
+      `,
+      instrumentos_sutura: `
+        <svg width="420" height="185" viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="175" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <line x1="210" y1="15" x2="210" y2="170" stroke="#0f766e" stroke-width="2"/>
+          <line x1="20" y1="38" x2="400" y2="38" stroke="#0f766e" stroke-width="2"/>
+          <text x="115" y="30" font-size="12" font-weight="bold" text-anchor="middle" fill="#be123c">Instrumento</text>
+          <text x="305" y="30" font-size="12" font-weight="bold" text-anchor="middle" fill="#be123c">Utilización</text>
+          <text x="28" y="58" font-size="11" font-weight="600" fill="#1e293b">1. Pinzas para tejido (Adson)</text>
+          <text x="222" y="58" font-size="11" fill="#334155">Manejo delicado de colgajos</text>
+          <text x="28" y="80" font-size="11" font-weight="600" fill="#1e293b">2. Porta Agujas</text>
+          <text x="222" y="80" font-size="11" fill="#334155">Sujetar la aguja</text>
+          <text x="28" y="102" font-size="11" font-weight="600" fill="#1e293b">3. Aguja de Sutura</text>
+          <text x="222" y="102" font-size="11" fill="#334155">Perforar el tejido</text>
+          <text x="28" y="124" font-size="11" font-weight="600" fill="#1e293b">4. Pinzas Hemostáticas</text>
+          <text x="222" y="124" font-size="11" fill="#334155">Cortar flujo sanguíneo</text>
+          <text x="28" y="146" font-size="11" font-weight="600" fill="#1e293b">5. Tijeras Curvas</text>
+          <text x="222" y="146" font-size="11" fill="#334155">Remover tejido / suturas</text>
+          <text x="28" y="166" font-size="11" font-weight="600" fill="#1e293b">6. Tijeras Postoperatorias</text>
+          <text x="222" y="166" font-size="11" fill="#334155">Remover suturas</text>
+        </svg>
+        <figcaption>Figura 8. Cuadro de instrumentos para sutura y su utilización quirúrgica.</figcaption>
+      `,
+      celulitis_absceso: `
+        <svg width="420" height="190" viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="180" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="10" y="10" width="400" height="26" rx="4" fill="#0284c7"/>
+          <text x="80" y="27" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">Característica</text>
+          <text x="215" y="27" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">Celulitis</text>
+          <text x="345" y="27" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">Absceso</text>
+          <text x="22" y="52" font-size="10.5" font-weight="bold" fill="#0f172a">Duración</text>
+          <text x="215" y="52" font-size="10.5" text-anchor="middle" fill="#334155">0-3 días</text>
+          <text x="345" y="52" font-size="10.5" text-anchor="middle" fill="#334155">3-5 días</text>
+          <text x="22" y="72" font-size="10.5" font-weight="bold" fill="#0f172a">Dolor</text>
+          <text x="215" y="72" font-size="10" text-anchor="middle" fill="#334155">Muy intenso y generalizado</text>
+          <text x="345" y="72" font-size="10.5" text-anchor="middle" fill="#334155">Localizado</text>
+          <text x="22" y="92" font-size="10.5" font-weight="bold" fill="#0f172a">Localización</text>
+          <text x="215" y="92" font-size="10.5" text-anchor="middle" fill="#334155">Bordes difusos</text>
+          <text x="345" y="92" font-size="10.5" text-anchor="middle" fill="#334155">Bordes circunscritos</text>
+          <text x="22" y="112" font-size="10.5" font-weight="bold" fill="#0f172a">Palpación</text>
+          <text x="215" y="112" font-size="10.5" text-anchor="middle" fill="#334155">Indurado</text>
+          <text x="345" y="112" font-size="10.5" text-anchor="middle" fill="#334155">Fluctuante</text>
+          <text x="22" y="132" font-size="10.5" font-weight="bold" fill="#0f172a">Pus</text>
+          <text x="215" y="132" font-size="10.5" text-anchor="middle" fill="#dc2626" font-weight="bold">No</text>
+          <text x="345" y="132" font-size="10.5" text-anchor="middle" fill="#16a34a" font-weight="bold">Sí</text>
+          <text x="22" y="152" font-size="10.5" font-weight="bold" fill="#0f172a">Severidad</text>
+          <text x="215" y="152" font-size="10.5" text-anchor="middle" fill="#334155">Mayor</text>
+          <text x="345" y="152" font-size="10.5" text-anchor="middle" fill="#334155">Menor</text>
+          <text x="22" y="172" font-size="10.5" font-weight="bold" fill="#0f172a">Bacterias</text>
+          <text x="215" y="172" font-size="10.5" text-anchor="middle" fill="#334155">Aerobias</text>
+          <text x="345" y="172" font-size="10.5" text-anchor="middle" fill="#334155">Anaerobias</text>
+        </svg>
+        <figcaption>Figura 9. Diagnóstico diferencial clínico entre Celulitis y Absceso odontogénico.</figcaption>
+      `,
+      curvatura_agujas: `
+        <svg width="420" height="175" viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="165" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <path d="M 45 45 A 35 35 0 0 0 105 45" fill="none" stroke="#334155" stroke-width="4"/>
+          <text x="130" y="48" font-size="11" font-weight="bold" fill="#0f172a">3/8 circular → Más común en Odontología</text>
+          <path d="M 40 90 A 35 35 0 0 0 110 90" fill="none" stroke="#334155" stroke-width="4"/>
+          <text x="130" y="88" font-size="11" font-weight="bold" fill="#0f172a">1/2 circular → Espacio restringido y autoinjertos</text>
+          <path d="M 48 122 A 35 35 0 1 0 102 122" fill="none" stroke="#334155" stroke-width="4"/>
+          <text x="130" y="138" font-size="11" font-weight="bold" fill="#0f172a">5/8 circular → Cavidades profundas / espacios estrechos</text>
+        </svg>
+        <figcaption>Figura 10. Clasificación de agujas según su curvatura circular.</figcaption>
+      `,
+      colgajos_palatinos: `
+        <svg width="420" height="175" viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="165" rx="8" fill="#fff1f2" stroke="#fecdd3"/>
+          <ellipse cx="115" cy="92" rx="68" ry="62" fill="#fda4af" stroke="#be123c" stroke-width="1.5"/>
+          <ellipse cx="115" cy="95" rx="18" ry="28" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+          <line x1="115" y1="62" x2="115" y2="132" stroke="#881337" stroke-width="2.5"/>
+          <line x1="115" y1="62" x2="92" y2="42" stroke="#881337" stroke-width="2.5"/>
+          <line x1="115" y1="62" x2="138" y2="42" stroke="#881337" stroke-width="2.5"/>
+          <text x="115" y="22" font-size="11" font-weight="bold" text-anchor="middle" fill="#881337">Fig. 5a: Incisión en Y</text>
+          <ellipse cx="305" cy="92" rx="68" ry="62" fill="#fda4af" stroke="#be123c" stroke-width="1.5"/>
+          <ellipse cx="305" cy="92" rx="18" ry="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+          <line x1="305" y1="56" x2="305" y2="128" stroke="#881337" stroke-width="2.5"/>
+          <line x1="305" y1="56" x2="282" y2="38" stroke="#881337" stroke-width="2.5"/>
+          <line x1="305" y1="56" x2="328" y2="38" stroke="#881337" stroke-width="2.5"/>
+          <line x1="305" y1="128" x2="282" y2="146" stroke="#881337" stroke-width="2.5"/>
+          <line x1="305" y1="128" x2="328" y2="146" stroke="#881337" stroke-width="2.5"/>
+          <text x="305" y="22" font-size="11" font-weight="bold" text-anchor="middle" fill="#881337">Fig. 5b: Incisión en Doble Y</text>
+        </svg>
+        <figcaption>Figura 11. Colgajos palatinos en Y (pequeñas exostosis) y Doble Y (exostosis largas).</figcaption>
+      `,
+      clasificacion_neuropatico: `
+        <svg width="420" height="175" viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="165" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="14" y="65" width="95" height="44" rx="6" fill="#0f766e"/>
+          <text x="61" y="84" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#fff">Dolor</text>
+          <text x="61" y="98" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#fff">Neuropático</text>
+          <line x1="109" y1="87" x2="145" y2="45" stroke="#0f766e" stroke-width="2"/>
+          <line x1="109" y1="87" x2="145" y2="132" stroke="#0f766e" stroke-width="2"/>
+          <rect x="145" y="25" width="90" height="38" rx="6" fill="#115e59"/>
+          <text x="190" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">Periférico</text>
+          <rect x="145" y="112" width="90" height="38" rx="6" fill="#115e59"/>
+          <text x="190" y="135" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">Central</text>
+          <rect x="260" y="12" width="145" height="22" rx="4" fill="#ccfbf1"/>
+          <text x="332" y="27" font-size="10" font-weight="bold" text-anchor="middle" fill="#115e59">Daño en el nervio</text>
+          <rect x="260" y="38" width="145" height="22" rx="4" fill="#ccfbf1"/>
+          <text x="332" y="53" font-size="10" font-weight="bold" text-anchor="middle" fill="#115e59">Daño del plexo nervioso</text>
+          <rect x="260" y="64" width="145" height="22" rx="4" fill="#ccfbf1"/>
+          <text x="332" y="79" font-size="10" font-weight="bold" text-anchor="middle" fill="#115e59">Raíces medulares dorsales</text>
+          <rect x="260" y="106" width="145" height="24" rx="4" fill="#e0f2fe"/>
+          <text x="332" y="122" font-size="10" font-weight="bold" text-anchor="middle" fill="#075985">Daño en médula espinal</text>
+          <rect x="260" y="136" width="145" height="24" rx="4" fill="#e0f2fe"/>
+          <text x="332" y="152" font-size="10" font-weight="bold" text-anchor="middle" fill="#075985">Daño cerebral</text>
+        </svg>
+        <figcaption>Figura 12. Clasificación anatómica del Dolor Neuropático (Cohen & Mao, BMJ 2014).</figcaption>
+      `,
+      neuropatico_vs_nociceptivo: `
+        <svg width="420" height="185" viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="175" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="10" y="10" width="400" height="25" rx="4" fill="#334155"/>
+          <text x="72" y="26" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#fff">Característica</text>
+          <text x="205" y="26" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#fff">Dolor Neuropático</text>
+          <text x="342" y="26" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#fff">Dolor Nociceptivo</text>
+          <text x="18" y="52" font-size="10" font-weight="bold" fill="#0f172a">Descriptores</text>
+          <text x="205" y="52" font-size="10" text-anchor="middle" fill="#334155">Lancinante, urente, punzante</text>
+          <text x="342" y="52" font-size="10" text-anchor="middle" fill="#334155">Agudo, palpitante, presión</text>
+          <text x="18" y="75" font-size="10" font-weight="bold" fill="#0f172a">Déficit sensorial</text>
+          <text x="205" y="75" font-size="9.5" text-anchor="middle" fill="#334155">Frecuente: adormecimiento, parestesias</text>
+          <text x="342" y="75" font-size="9.5" text-anchor="middle" fill="#334155">Infrecuente (sin dist. metamérica)</text>
+          <text x="18" y="98" font-size="10" font-weight="bold" fill="#0f172a">Hipersensibilidad</text>
+          <text x="205" y="98" font-size="9.5" text-anchor="middle" fill="#334155">Alodinia / respuesta exagerada</text>
+          <text x="342" y="98" font-size="9.5" text-anchor="middle" fill="#334155">Poco común (vecina a lesión)</text>
+          <text x="18" y="121" font-size="10" font-weight="bold" fill="#0f172a">Carácter</text>
+          <text x="205" y="121" font-size="10" text-anchor="middle" fill="#334155">Frecuente irradiación distal</text>
+          <text x="342" y="121" font-size="9.5" text-anchor="middle" fill="#334155">Poco común; proximal a lesión</text>
+          <text x="18" y="144" font-size="10" font-weight="bold" fill="#0f172a">Paroxismos</text>
+          <text x="205" y="144" font-size="9.5" text-anchor="middle" fill="#334155">Frecuentes e impredecibles</text>
+          <text x="342" y="144" font-size="9.5" text-anchor="middle" fill="#334155">Poco comunes (con actividad)</text>
+          <text x="18" y="167" font-size="10" font-weight="bold" fill="#0f172a">Autonómicos</text>
+          <text x="205" y="167" font-size="9.5" text-anchor="middle" fill="#b91c1c" font-weight="bold">Color, temp, edema (30–50%)</text>
+          <text x="342" y="167" font-size="10" text-anchor="middle" fill="#334155">Poco común</text>
+        </svg>
+        <figcaption>Figura 13. Cuadro comparativo clínico: Dolor Neuropático vs. Dolor Nociceptivo.</figcaption>
+      `,
+      cbz_vs_oxc: `
+        <svg width="420" height="175" viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="165" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="110" y="24" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Carbamazepina</text>
+          <rect x="30" y="38" width="18" height="105" fill="#e2e8f0" stroke="#64748b"/>
+          <rect x="54" y="82" width="18" height="61" fill="#bae6fd" stroke="#0284c7"/>
+          <rect x="78" y="106" width="18" height="37" fill="#60a5fa" stroke="#1d4ed8"/>
+          <rect x="102" y="106" width="18" height="37" fill="#3b82f6" stroke="#1e40af"/>
+          <rect x="126" y="124" width="18" height="19" fill="#b45309"/>
+          <rect x="150" y="130" width="18" height="13" fill="#16a34a"/>
+          <rect x="174" y="124" width="18" height="19" fill="#dc2626"/>
+          <text x="110" y="160" font-size="9.5" text-anchor="middle" fill="#475569">SNC total (18) • Somnolencia • Transaminasas</text>
+          <line x1="210" y1="15" x2="210" y2="162" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="315" y="24" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Oxcarbazepina</text>
+          <rect x="235" y="100" width="18" height="43" fill="#e2e8f0" stroke="#64748b"/>
+          <rect x="260" y="112" width="18" height="31" fill="#bae6fd" stroke="#0284c7"/>
+          <rect x="285" y="118" width="18" height="25" fill="#60a5fa" stroke="#1d4ed8"/>
+          <rect x="310" y="112" width="22" height="31" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+          <rect x="338" y="130" width="18" height="13" fill="#16a34a"/>
+          <rect x="362" y="136" width="18" height="7" fill="#dc2626"/>
+          <text x="315" y="160" font-size="9.5" text-anchor="middle" fill="#92400e" font-weight="bold">Menor SNC (7) • Destaca Hiponatremia (5)</text>
+        </svg>
+        <figcaption>Figura 14. Causas de discontinuación: Carbamazepina vs. Oxcarbazepina.</figcaption>
+      `,
+      tabla_sakamoto: `
+        <svg width="420" height="185" viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="175" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="210" y="24" font-size="11" font-weight="bold" text-anchor="middle" fill="#9d174d">Tabla 16-2. Principales patógenos en infecciones odontogénicas (%)</text>
+          <line x1="15" y1="32" x2="405" y2="32" stroke="#be123c" stroke-width="1.5"/>
+          <text x="22" y="47" font-size="10.5" font-weight="bold" fill="#9d174d">Microorganismo</text>
+          <text x="255" y="47" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#9d174d">Sakamoto (1998)</text>
+          <text x="355" y="47" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#9d174d">Heimdahl (1985)</text>
+          <text x="22" y="68" font-size="10" fill="#1e293b">Grupo Streptococcus milleri</text>
+          <text x="255" y="68" font-size="10" text-anchor="middle" fill="#1e293b">65%</text>
+          <text x="355" y="68" font-size="10" text-anchor="middle" fill="#1e293b">31%</text>
+          <text x="22" y="88" font-size="10" fill="#1e293b">Peptostreptococcus spp.</text>
+          <text x="255" y="88" font-size="10" text-anchor="middle" fill="#1e293b">65%</text>
+          <text x="355" y="88" font-size="10" text-anchor="middle" fill="#1e293b">31%</text>
+          <text x="22" y="108" font-size="10" fill="#1e293b">Otros estreptococos anaerobios</text>
+          <text x="255" y="108" font-size="10" text-anchor="middle" fill="#1e293b">9%</text>
+          <text x="355" y="108" font-size="10" text-anchor="middle" fill="#1e293b">38%</text>
+          <text x="22" y="128" font-size="10" font-weight="bold" fill="#1e293b">Prevotella spp. (P. oralis, P. buccae)</text>
+          <text x="255" y="128" font-size="10" font-weight="bold" text-anchor="middle" fill="#be123c">74%</text>
+          <text x="355" y="128" font-size="10" text-anchor="middle" fill="#1e293b">35%</text>
+          <text x="22" y="148" font-size="10" fill="#1e293b">Porphyromonas spp. (P. gingivalis)</text>
+          <text x="255" y="148" font-size="10" text-anchor="middle" fill="#1e293b">17%</text>
+          <text x="355" y="148" font-size="10" text-anchor="middle" fill="#1e293b">—</text>
+          <text x="22" y="168" font-size="10" fill="#1e293b">Fusobacterium spp.</text>
+          <text x="255" y="168" font-size="10" text-anchor="middle" fill="#1e293b">52%</text>
+          <text x="355" y="168" font-size="10" text-anchor="middle" fill="#1e293b">45%</text>
+        </svg>
+        <figcaption>Figura 15. Bacteriología cuantitativa de abscesos odontogénicos cerrados (Tabla 16-2).</figcaption>
+      `,
+      drenaje_extraoral: `
+        <svg width="420" height="165" viewBox="0 0 420 165" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+          <rect x="5" y="5" width="410" height="155" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+          <!-- Perfil cervical / submandibular -->
+          <path d="M 110 25 Q 115 80 185 95 L 250 140" fill="none" stroke="#9a3412" stroke-width="3"/>
+          <!-- Tumefacción fluctuante -->
+          <ellipse cx="185" cy="82" rx="48" ry="26" fill="#fecaca" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- Incisión y drenaje de Penrose amarillo -->
+          <line x1="168" y1="84" x2="202" y2="84" stroke="#7f1d1d" stroke-width="3"/>
+          <polygon points="176,84 194,84 198,125 172,125" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+          <text x="295" y="65" font-size="11" font-weight="bold" text-anchor="middle" fill="#7f1d1d">Incisión cutánea submandibular</text>
+          <text x="295" y="83" font-size="10.5" text-anchor="middle" fill="#92400e">+ Drenaje laminar (Penrose)</text>
+          <text x="210" y="148" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e293b">Evacuación purulenta + eliminación del foco causal (endodoncia / extracción)</text>
+        </svg>
+        <figcaption>Figura 16. Drenaje extraoral de absceso submandibular con dren de Penrose.</figcaption>
+      `
+    };
+
+
+    const RAW_QUESTIONS = [{"tema": "Cicatrización", "p": "1. Durante la Fase I (inflamatoria) de la cicatrización, ¿qué evento fisiológico inicial ocurre en la fase vascular y qué mediadores provocan posteriormente la extravasación plasmática?", "opts": ["Destrucción inmediata de fibras de colágeno dispuestas al azar seguida de síntesis de elastina.", "Vasoconstricción inicial por tono vascular normal que favorece la coagulación; luego histamina y prostaglandinas E1 y E2 producen vasodilatación y abren espacios endoteliales.", "Migración leucocitaria previa a la vasoconstricción mediada exclusivamente por tromboxano A2.", "Vasodilatación inicial seguida de vasoconstricción mediada por colágeno tipo I."], "ans": 1, "exp": "En la fase vascular ocurre primero una vasoconstricción inicial (por tono vascular normal) que disminuye el flujo y favorece la coagulación; minutos después, la histamina y las prostaglandinas E1 y E2 elaboradas por los leucocitos producen vasodilatación y abren espacios entre células endoteliales para la extravasación de plasma y leucocitos."}, {"tema": "Dolor Neuropático: Definición y Epidemiología", "p": "2. Según la Asociación Internacional para el Estudio del Dolor (IASP) y los datos epidemiológicos del módulo de Dolor Neuropático (Pain Clinical Update, 2010), ¿cómo se define esta entidad y cuál es su prevalencia etiológica exacta en lesión de médula espinal, esclerosis múltiple y neuralgia postherpética?", "opts": ["Dolor iniciado o causado por una lesión primaria o disfunción del sistema nervioso; prevalencia del 67% en lesión de médula espinal, 28% en esclerosis múltiple y 8% en neuralgia postherpética (así como 8% post-ACV y 10% post-herniorrafia).", "Dolor crónico mediado por liberación local de prostaglandinas E1 y E2 en tejidos periapicales; prevalencia del 46.9% en lesión medular y 8% en herniorrafia.", "Dolor secundario exclusivamente a compresión vascular periférica con examen neurológico normal; prevalencia del 52% en lesión medular, 34% en esclerosis múltiple y 18% en neuralgia postherpética.", "Dolor originado por la activación fisiológica de nociceptores somáticos ante daño tisular agudo; prevalencia del 67% en esclerosis múltiple, 28% en lesión medular y 10% en neuralgia postherpética."], "ans": 0, "exp": "La IASP define el dolor neuropático como 'dolor iniciado o causado por una lesión primaria o disfunción del sistema nervioso' (sin efecto protector fisiológico). Epidemiológicamente: lesión de médula espinal 67%, esclerosis múltiple 28%, post-herniorrafia 10%, post-ACV 8% y neuralgia postherpética 8%."}, {"tema": "Cicatrización", "p": "3. En la Fase 3 (Remodelación) de la cicatrización, ¿qué sucede con las fibras de colágeno y con los bordes de la herida si estos no están bien alineados?", "opts": ["Los leucocitos liberan prostaglandinas E1 y E2 para impedir el reemplazo del colágeno.", "Las fibras de colágeno dispuestas al azar se destruyen y reemplazan por fibras nuevas más resistentes a las fuerzas tensiles; si los bordes no están bien alineados, la contracción disminuye el tamaño de la herida.", "Se detiene la contracción de la herida para evitar dehiscencia secundaria.", "Las fibras nuevas se reemplazan por fibras al azar y la herida aumenta su diámetro transversal."], "ans": 1, "exp": "Durante la remodelación, muchas fibras de colágeno dispuestas al azar son destruidas y reemplazadas por fibras nuevas que resisten mejor las fuerzas tensiles. Durante la contracción los bordes se aproximan, y si no están bien alineados, dicha contracción disminuye el tamaño de la herida."}, {"tema": "Caso Clínico: Infecciones Odontogénicas", "p": "4. CASO CLÍNICO 1: Paciente masculino de 34 años acude a urgencias de la Facultad de Cirugía Dental (USAM) con tumefacción facial derecha de 36 horas de evolución (1.5 días), dolor muy intenso y generalizado, bordes difusos y consistencia indurada a la palpación sin fluctuación ni colección purulenta evidente, secundaria a necrosis pulpar del primer molar inferior derecho. Según el cuadro comparativo de infecciones odontogénicas y los estudios microbiológicos de Sakamoto et al. (1998) y Heimdahl et al. (1985), ¿cuál es el diagnóstico de fase clínica, el predominio bacteriano según la tabla comparativa y el principio terapéutico fundamental?", "img": "celulitis_absceso", "opts": ["Absceso circunscrito; bacterias anaerobias; el tratamiento con antibiótico por sí solo cura definitivamente la infección sin requerir endodoncia ni extracción.", "Celulitis crónica; bacterias exclusivamente aerobias en el 90% de los casos; el drenaje quirúrgico está contraindicado hasta que pasen 10 días.", "Celulitis odontogénica (duración 0–3 días, bordes difusos, indurada, sin pus, mayor grado de severidad); en la tabla comparativa predominan bacterias aerobias; la endodoncia de la pulpa necrótica o la extracción de la pieza resuelve el problema, mientras que el antibiótico puede frenar la infección pero NO curarla.", "Absceso periapical cerrado; Prevotella spp. representa el 6% según Sakamoto et al.; la antibioticoterapia sustituye el control del foco."], "ans": 2, "exp": "El cuadro clínico corresponde a Celulitis (duración 0–3 días, dolor muy intenso y generalizado, bordes difusos, indurado, sin pus, mayor severidad, bacterias aerobias en la tabla comparativa). Además, el tratamiento definitivo exige control del foco (endodoncia de pulpa necrótica, extracción o drenaje), ya que el antibiótico puede frenar la infección pero NO curarla."}, {"tema": "Dolor Neuropático: Clasificación Anatómica", "p": "5. De acuerdo con la clasificación anatómica de Cohen y Mao (BMJ, 2014) presentada en clase, ¿qué estructuras corresponden al dolor neuropático PERIFÉRICO frente al CENTRAL, y cómo se clasifica el Síndrome de Dolor Regional Complejo (SDRC)?", "img": "clasificacion_neuropatico", "opts": ["Periférico: neuralgia del trigémino y mielitis; Central: radiculopatías y dolor fantasma; el SDRC se clasifica exclusivamente como dolor nociceptivo visceral.", "Periférico: daño en médula espinal y raíces dorsales; Central: daño en el nervio y plexo nervioso; el SDRC pertenece al cuadro clínico central.", "Periférico: daño en el nervio periférico distal exclusivamente; Central: daño en raíces medulares dorsales, médula espinal y corteza cerebral.", "Periférico: daño en el nervio, daño del plexo nervioso y daño en raíces medulares dorsales (incluyendo clínicamente neuralgia del trigémino, postherpética, diabética, dolor fantasma, injuria postraumática y SDRC); Central: daño en médula espinal y daño cerebral (post-AVE, esclerosis múltiple, siringomielia, lesión medular, mielitis)."], "ans": 3, "exp": "Según Cohen & Mao (BMJ 2014): Dolor neuropático periférico comprende daño en el nervio, del plexo nervioso y en raíces medulares dorsales (cuadros clínicos: neuralgia postherpética, radiculopatías, neuropatía diabética, neuralgia del trigémino, dolor fantasma, injuria nerviosa postraumática y SDRC). El central comprende daño en médula espinal y daño cerebral (post-AVE, esclerosis múltiple, siringomielia, lesión medular, mielitis)."}, {"tema": "Clasificación de suturas", "p": "6. ¿Cuál de los siguientes grupos reúne exclusivamente materiales de sutura NO reabsorbibles según la clasificación presentada?", "opts": ["Seda, Poliéster trenzado, Monofilamento de Nylon y Politetrafluoroetileno expandido.", "Seda, CatGut cromado, Monofilamento de Nylon y PGA.", "Politetrafluoroetileno expandido, CatGut simple y Poliéster trenzado.", "Poliglactina (Vicryl), Poliglecaprone (Monocryl), Seda y Nylon."], "ans": 0, "exp": "Las suturas no reabsorbibles listadas son: Seda, Poliéster trenzado, Monofilamento de Nylon y Politetrafluoroetileno expandido (PTFE). CatGut, PGA, Vicryl y Monocryl son reabsorbibles."}, {"tema": "Dolor Neuropático vs Nociceptivo", "p": "7. En el diagnóstico diferencial clínico entre Dolor Neuropático y Dolor Nociceptivo (Cohen y Mao, 2014), ¿qué conjunto de hallazgos distingue de manera característica al dolor neuropático respecto a descriptores, carácter de irradiación, paroxismos y signos autonómicos?", "img": "neuropatico_vs_nociceptivo", "opts": ["Descriptores agudo/palpitante/presión; irradiación proximal a la lesión; paroxismos poco comunes asociados a actividad; ausencia de signos autonómicos.", "Descriptores sordo y opresivo; déficit sensorial infrecuente sin distribución metamérica; hipersensibilidad limitada al territorio vecino de la herida; signos autonómicos en <5% de los casos.", "Descriptores urente y lancinante; ausencia total de déficit motor o distonías; irradiación exclusivamente contralateral; signos autonómicos en el 90% de los pacientes.", "Descriptores lancinante, urente y punzante; frecuente irradiación distal; exacerbaciones frecuentes e impredecibles (paroxismos); y signos autonómicos (cambios de color, temperatura, edema, diaforesis) en el 30–50% de los pacientes."], "ans": 3, "exp": "En el dolor neuropático: descriptores lancinante, urente, punzante; déficit sensorial frecuente (adormecimiento, parestesias); hipersensibilidad (alodinia o respuesta exagerada); frecuente irradiación distal; paroxismos frecuentes e impredecibles; y signos autonómicos (color, temperatura, edema, diaforesis) en 30–50% de pacientes."}, {"tema": "Materiales de sutura: PGA", "p": "8. Un estudiante revisa la ficha técnica del ácido poliglicólico (PGA). ¿Qué porcentaje de fuerza tensil pierde este material a las dos y a las tres semanas, y en cuántos días se reabsorbe completamente por hidrólisis?", "opts": ["Pierde 35% de la fuerza de tensión a las dos semanas y 60% a las tres semanas; se reabsorbe completamente por hidrólisis entre los 56 y 70 días.", "No pierde fuerza tensil hasta los 56 días y se reabsorbe a los 120 días.", "Pierde 60% a las dos semanas y 90% a las tres semanas; reabsorción enzimática a los 90 días.", "Pierde 20% a las 2 semanas y 50% a las 3 semanas; reabsorción completa en 30 días."], "ans": 0, "exp": "El PGA (color violeta, monofilamento y trenzada) pierde el 35% de la fuerza de tensión a las dos semanas y el 60% a las tres semanas, reabsorbiéndose por hidrólisis completamente entre los 56 y 70 días."}, {"tema": "Glosario Clínico de Dolor Neuropático", "p": "9. Durante la exploración neurosensorial tras una cirugía mandibular, un paciente refiere dolor agudo al roce suave con una torunda de algodón (estímulo táctil no doloroso), además de una respuesta dolorosa retardada y explosiva al aplicar un estímulo nociceptivo leve. ¿Qué términos del glosario clínico describen exactamente estos dos fenómenos?", "opts": ["Hiperalgesia primaria (dolor por estímulo táctil inocuo) y disestesia (hormigueo no desagradable).", "Disestesia (dolor al roce suave) e hiperalgesia (respuesta retardada y explosiva).", "Parestesia (dolor al tacto leve) e hiperalgesia (sensación anormal desagradable espontánea).", "Alodinia (respuesta dolorosa a un estímulo no doloroso como presión o tacto) e hiperpatía (respuesta retardada, explosiva a cualquier estímulo doloroso)."], "ans": 3, "exp": "Según el Glosario Clínico: Alodinia = respuesta dolorosa a un estímulo no doloroso (ej. presión o tacto); Hiperpatía = respuesta retardada, explosiva a cualquier estímulo doloroso; Hiperalgesia = respuesta exagerada a un estímulo doloroso; Disestesia = sensación anormal desagradable; Parestesia = sensación anormal pero no desagradable (hormigueo)."}, {"tema": "Calibre de suturas", "p": "10. Respecto al diámetro (calibre) del material de sutura, ¿cuál de las siguientes afirmaciones es correcta?", "opts": ["En cirugía bucal se recomienda calibre 5 o 4 para evitar desgarro de la papila.", "A mayor cantidad de ceros más fino será el diámetro; en cirugía bucal se utiliza habitualmente sutura 3-0 o 4-0.", "El rango de calibres va desde el 1 hasta el 6-0 únicamente, siendo el 6-0 el más grueso.", "Una sutura 2-0 (00) es de mayor grosor que una sutura 1-0 (0)."], "ans": 1, "exp": "El diámetro va desde el 7 hasta el 12-0: a mayor cantidad de ceros más fino es el diámetro (2-0 es más fina que 1-0), y a mayor número sin ceros (1, 2, 3, 4, 5) mayor grosor. En cirugía bucal se emplea 3-0 o 4-0."}, {"tema": "Caso Clínico: Pacientes Sistémicos (Diabetes y SGLT2)", "p": "11. CASO CLÍNICO 2: Paciente femenina de 58 años con diabetes mellitus tipo 2 en tratamiento con un inhibidor SGLT2 (empagliflozina) acude en ayuno prolongado para extracción quirúrgica de un resto radicular. Presenta glucemia capilar de 165 mg/dL, HbA1c de 7.8%, náuseas, vómitos y respiración anormal. De acuerdo con las diapositivas sobre diabetes en cirugía oral, ¿qué complicación metabólica específica puede ocurrir incluso con glucemia normal ('euglucémica') con inhibidores SGLT2 y cuál es la conducta inmediata?", "opts": ["Crisis hipertensiva; administrar epinefrina 0.08 mg y continuar la exodoncia.", "Cetoacidosis diabética (incluso euglucémica con inhibidores SGLT2) agravada por ayuno y deshidratación; ante vómitos, deshidratación o respiración anormal se exige evaluación médica urgente y posponer/derivar el procedimiento.", "Hiperglucemia aislada >300 mg/dL; proceder normalmente porque la HbA1c es <8%.", "Hipoglucemia severa (<70 mg/dL); administrar glucosa oral e iniciar inmediatamente la cirugía."], "ans": 1, "exp": "Las diapositivas advierten explícitamente que en cirugía oral preocupan la hipoglucemia por ayuno, la deshidratación y la cetoacidosis, 'incluso euglucémica con inhibidores SGLT2', y que síntomas como vómitos, deshidratación o respiración anormal exigen evaluación urgente y posponer/derivar."}, {"tema": "Agujas quirúrgicas", "p": "12. Observe el esquema anatómico de la aguja quirúrgica. ¿Cuáles son las 3 porciones principales de una aguja y qué significa el término 'Swaged end (press-fit)' mostrado en el diagrama?", "img": "aguja", "opts": ["Base, cuerpo y punta; el 'swaged end' corresponde a la base o extremo posterior donde el hilo viene insertado de fábrica (aguja atraumática).", "Cuerda, radio y longitud; indica el punto donde debe sujetarse con la pinza Adson.", "Ojo, cuello y bisel; indica una aguja de ojo francés reutilizable.", "Punta cortante, cuerpo cilíndrico y base roma; indica el filo reverso."], "ans": 0, "exp": "Las agujas presentan 3 porciones: Base, Cuerpo y Punta. En el diagrama, 'Swaged end (press-fit)' señala la base donde el hilo está ensamblado directamente en el extremo posterior (característico de las agujas atraumáticas)."}, {"tema": "Neuralgia del Trigémino: Diagnóstico y Primera Línea", "p": "13. Según los parámetros de práctica clínica de la AAN y la EFNS (Gronseth et al., Neurology 2008) sobre Neuralgia del Trigémino (NT) clásica, ¿qué estudio de imagen se indica para descartar NT sintomática y cuáles son los fármacos, niveles de evidencia y rangos de dosis diarias de PRIMERA LÍNEA?", "opts": ["Resonancia magnética funcional; primera línea: Toxina botulínica tipo A (Nivel A) seguida de Levetiracetam (Nivel B, 500–1500 mg/día).", "Radiografía panorámica digital; primera línea: Lamotrigina (Nivel A, 200–400 mg/día) y Baclofeno (Nivel B, 40–80 mg/día).", "Resonancia magnética cerebral con angiorresonancia (MRI con MRA) para explorar lesión desmielinizante, tumor de fosa posterior o malformación vascular; primera línea: Carbamazepina (Nivel A, 400–1200 mg/día) y Oxcarbazepina (Nivel B, 900–1800 mg/día).", "Tomografía computarizada de haz cónico (CBCT); primera línea: Gabapentina (Nivel A, 300–900 mg/día) y Pregabalina (Nivel B, 150–600 mg/día)."], "ans": 2, "exp": "Para diagnosticar NT clásica se solicita MRI cerebral con MRA (para descartar lesión desmielinizante, tumor de fosa posterior o malformación vascular). La primera línea AAN/EFNS es Carbamazepina (efectiva Nivel A, 400–1200 mg/día) y Oxcarbazepina (probablemente efectiva Nivel B, 900–1800 mg/día)."}, {"tema": "Agujas quirúrgicas", "p": "14. Respecto a la clasificación de las agujas según su punta, ¿qué geometría posee la aguja de punta cortante y en qué tejidos se indica su uso?", "opts": ["Forma de trócar o lanza; es la más utilizada en cirugía periodontal.", "Sección redonda; indicada para pared intestinal y vasos sanguíneos.", "Forma de pirámide triangular (corte convencional o corte reverso); indicada para suturar tejidos resistentes como la piel y las aponeurosis o fascias.", "Forma de espátula o sable; indicada exclusivamente para hueso alveolar."], "ans": 2, "exp": "La aguja de punta cortante tiene forma de pirámide triangular (corte convencional o corte reverso) y se usa en tejidos resistentes como piel, aponeurosis o fascias. La cónica/redonda es para peritoneo, intestino y vasos; la de espátula/sable es para oftalmología."}, {"tema": "Técnicas de sutura: Punto simple", "p": "15. Al ejecutar un punto simple en cirugía bucal, ¿a qué distancia del borde de la herida debe introducirse la aguja, qué espaciado debe haber entre puntos y en qué extremo se recomienda iniciar?", "opts": ["A 5–10 mm del borde, espaciados 1 mm entre sí, iniciando en el extremo más cercano al operador.", "Aproximadamente a 2 mm del borde de la herida, espaciados entre 3 y 5 mm entre sí, iniciando en el extremo más difícil o distante del cirujano hacia el más accesible.", "A 0.5 mm del borde, espaciados 8 mm entre sí, iniciando siempre en la papila mesial.", "A 4 mm del borde, cruzando dos veces la herida antes de anudar."], "ans": 1, "exp": "En el punto simple la aguja entra perpendicularmente a ~2 mm del borde, los puntos se espacian entre 3 y 5 mm, y se inicia en el extremo más difícil o distante del cirujano procediendo hacia el más accesible."}, {"tema": "Técnicas de sutura: Punto en 8", "p": "16. Describa la secuencia anatómica exacta de paso de la aguja para confeccionar un 'Punto en 8' (o en X) en un alveolo postextracción:", "opts": ["Entra por mesiovestibular, sale por mesiolingual, reentra a 5–10 mm en lingual y sale por distovestibular.", "Se realiza únicamente pasando el hilo de vestibular a lingual en línea recta sin cruzar sobre la herida.", "Comienza por distovestibular, sale por mesiovestibular, entra por distolingual y sale por mesiolingual.", "Comienza por mesiovestibular, emerge por distolingual, reentra por mesiolingual y sale por distovestibular, finalizando con un nudo en la zona vestibular."], "ans": 3, "exp": "En el punto en 8, la lazada comienza generalmente por mesiovestibular, emerge por distolingual, reentra por mesiolingual y sale por distovestibular, cruzando el hilo sobre la superficie en '8' o 'X' y anudando en vestibular."}, {"tema": "Neuralgia del Trigémino: Efectos Adversos", "p": "17. Observe las gráficas comparativas de causas de discontinuación entre Carbamazepina y Oxcarbazepina en pacientes con neuralgia del trigémino. ¿Cuál es el evento adverso metabólico distintivo que aparece como causa relevante de suspensión con Oxcarbazepina (ausente en la barra de Carbamazepina) y qué eventos destacan con Carbamazepina?", "img": "cbz_vs_oxc", "opts": ["Con Oxcarbazepina la única causa de suspensión es el edema periférico; con Carbamazepina es la hipertensión arterial.", "Con Oxcarbazepina destaca la hiponatremia (depleción de sodio) como causa específica de discontinuación junto con efectos del SNC; con Carbamazepina predominan los efectos totales en el SNC (somnolencia, desequilibrio, mareo) además de elevación de transaminasas, reacciones alérgicas y alteración de células sanguíneas.", "Ambos fármacos presentan exactamente la misma incidencia de somnolencia (18 pacientes) y cero casos de reacciones alérgicas.", "Con Oxcarbazepina destaca la elevación marcada de transaminasas hepáticas; con Carbamazepina la hiponatremia severa es la causa principal."], "ans": 1, "exp": "En las gráficas de 'Causes of Discontinuation', Carbamazepina muestra alta discontinuación por CNS total (somnolencia, imbalance, dizziness) y elevación de transaminasas; Oxcarbazepina tiene menor tasa global de efectos en SNC pero presenta la hiponatremia (sodium depletion) como causa característica de suspensión."}, {"tema": "Técnicas de sutura: Colchonero horizontal", "p": "18. La sutura tipo colchonero horizontal recibe también otros tres epónimos o nombres alternativos en las diapositivas. ¿Cuáles son y cuál es su efecto sobre los bordes de la herida?", "opts": ["Punto continuo simple, punto de Blair y punto intradérmico; aproxima sin tensión.", "Punto en X, punto de sastre y punto festoneado; invierte los bordes.", "Punto en U, punto de Wolff y punto de Boris; cruza la herida dos veces repartiendo la tensión y logrando evertir los bordes.", "Punto en ojal, punto cruzado y punto de Halsted; disminuye la superficie de contacto."], "ans": 2, "exp": "El colchonero horizontal también se denomina punto en U, punto de Wolff o punto de Boris. Cruza la herida dos veces (pasa de mesiovestibular a lingual/palatino, reentra en ese mismo lado a 5–10 mm y sale en el lado vestibular opuesto), repartiendo tensión y evertiendo los bordes."}, {"tema": "Técnicas de sutura: Colchonero horizontal", "p": "19. ¿En cuál de las siguientes situaciones clínicas está específicamente indicado el punto colchonero horizontal (punto de Wolff/Boris)?", "opts": ["Heridas sin soporte óseo, cierre de alveolos postextracción y tejidos bajo tensión o con dificultad para aproximar bordes.", "Cuando se desea invaginar las papilas interproximales.", "Cierre exclusivo de piel palpebral en oftalmología.", "Incisiones pequeñas sin tensión en encía adherida con amplio soporte óseo."], "ans": 0, "exp": "El colchonero horizontal se indica en cierre de alveolos postextracción (reduce puntos simples para aproximar papilas), heridas sin soporte óseo y tejidos bajo tensión o con dificultad para aproximar bordes."}, {"tema": "Técnicas de sutura: Continua", "p": "20. Observe la imagen clínica de sutura sobre el reborde alveolar. ¿Qué técnica de sutura se muestra y cuál es su principal desventaja clínica?", "img": "sutura_continua", "opts": ["Puntos simples discontinuos; su desventaja es la excesiva rapidez de ejecución.", "Punto en 8 múltiple; su desventaja es que solo puede usarse en dientes anteriores con estética prioritaria.", "Sutura continua o ininterrumpida (continua simple); su desventaja es que si una lazada se rompe o afloja, toda la línea de sutura se compromete y la herida puede dehiscer.", "Sutura colchonero vertical; su desventaja es que acumula gran cantidad de nudos en cada papila."], "ans": 2, "exp": "La imagen muestra una sutura continua o ininterrumpida en un reborde amplio (cirugía preprotésica/regularización de rebordes). Aunque es rápida, tiene menos nudos (menos placa) y distribuye uniformemente la tensión, si una lazada falla se compromete toda la línea y puede dehiscer."}, {"tema": "Neuralgia del Trigémino: Segunda y Tercera Línea", "p": "21. De acuerdo con las guías AAN/EFNS y el algoritmo terapéutico de la Neuralgia del Trigémino, ¿qué fármacos integran la SEGUNDA línea (Nivel C), qué fármacos forman la TERCERA línea y cuál es el mecanismo de acción y esquema de titulación inicial en los primeros 3 días de la Gabapentina?", "opts": ["Segunda línea: Levetiracetam y Pregabalina; Tercera línea: Lamotrigina y Baclofeno; Gabapentina inhibe la ciclooxigenasa central (400 mg cada 8 horas desde el Día 1).", "Segunda línea (Nivel C): Lamotrigina, Baclofeno y Pimozida; Tercera línea: Gabapentina, Pregabalina, Topiramato y Levetiracetam (además de Botox-A); Gabapentina se une a la subunidad α2δ de los canales iónicos de calcio tipo N dependientes de voltaje en el SNC, dosificándose 300 mg 1 vez al día (Día 1), 300 mg 2 veces al día (Día 2) y 300 mg 3 veces al día (Día 3).", "Segunda línea (Nivel A): Oxcarbazepina y Toxina Botulínica; Tercera línea: Pimozida y Carbamazepina; Gabapentina actúa sobre receptores GABA-B periféricos a dosis fija de 900 mg desde el Día 1.", "Segunda línea: Gabapentina, Pregabalina y Topiramato; Tercera línea: Carbamazepina y Baclofeno; Gabapentina bloquea canales de sodio voltaje-dependientes (100 mg día 1, 200 mg día 2, 300 mg día 3)."], "ans": 1, "exp": "Segunda línea AAN/EFNS (Nivel C): Lamotrigina, Baclofeno y Pimozida. Tercera línea: Gabapentina, Pregabalina, Topiramato, Levetiracetam (y Botox-A). La Gabapentina actúa uniéndose a la subunidad α2δ de los canales de calcio tipo N dependientes de voltaje en el SNC; dosificación inicial: Día 1 = 300 mg 1 vez/día; Día 2 = 300 mg 2 veces/día; Día 3 = 300 mg 3 veces/día."}, {"tema": "Reparación de la herida", "p": "22. Observe la secuencia fotográfica de 'Reparación de la herida' tras una exodoncia. ¿Qué secuencia de manejo tisular se evidencia para proteger el alveolo?", "img": "reparacion_herida", "opts": ["Osteotomía radical de ambas tablas corticales y cierre por segunda intención sin suturas.", "Colocación de material hemostático/esponja intraalveolar y afrontamiento de los bordes gingivales mediante sutura sobre el alveolo.", "Exposición de torus mandibular con colgajo en doble Y.", "Hemisección radicular con bicuspidación protésica."], "ans": 1, "exp": "La diapositiva de 'Reparación de la herida' muestra el alveolo postextracción rellenado con agente hemostático y posteriormente asegurado con sutura para estabilizar el coágulo y favorecer la cicatrización."}, {"tema": "Caso Clínico: Hipertensión y Anestesia Local", "p": "23. CASO CLÍNICO 3: Paciente masculino de 62 años con antecedente de hipertensión arterial acude para exodoncia quirúrgica. Tras reposo y con manguito adecuado se registran dos tomas confirmadas de presión arterial de 168/102 mmHg, sin dolor torácico, disnea ni déficit neurológico. Según los parámetros y manejo de hipertensión en cirugía oral, ¿cuál es la conducta indicada respecto a la cirugía electiva y al uso de vasoconstrictor?", "opts": ["Derivar de inmediato a emergencia hospitalaria por crisis hipertensiva grave.", "Proceder sin modificación alguna porque toda cifra menor a 180/110 mmHg permite cirugía electiva inmediata.", "Realizar la extracción sin anestesia local para evitar cualquier elevación de la presión arterial.", "Posponer la cirugía electiva y solicitar valoración médica según el contexto (al confirmarse >160/100 mmHg); asimismo, recordar que el vasoconstrictor no está automáticamente contraindicado en hipertensos, usándose epinefrina ≤0.04 mg como referencia conservadora (no universal) en algunos pacientes cardiovasculares."], "ans": 3, "exp": "Según la orientación ADA en las diapositivas: <160/100 mmHg permite atención dental sin modificación en paciente estable; si se confirma >160/100 mmHg, posponer electiva y solicitar valoración médica según el contexto; >180 sistólica o >109–110 diastólica requiere evaluación urgente. El vasoconstrictor no está automáticamente contraindicado (referencia conservadora ≤0.04 mg de epinefrina en algunos pacientes cardiovasculares)."}, {"tema": "Principios de diseño de colgajo", "p": "24. Al trazar incisiones verticales liberatrices para un colgajo mucoperióstico, ¿dónde deben ubicarse obligatoriamente y qué relación debe guardar la base con el borde libre?", "opts": ["Sobre las prominencias óseas para facilitar el despegamiento; base más estrecha que el borde libre.", "Sobre el defecto óseo quirúrgico para garantizar el drenaje; base divergente hacia oclusal.", "Entre las concavidades óseas (jamás en las salientes o prominencias óseas); base más ancha que su borde libre para asegurar su correcta vascularización.", "Directamente en el centro de la papila interdental; base igual al borde libre."], "ans": 2, "exp": "Las incisiones verticales deben realizarse entre las concavidades óseas, jamás en las salientes o prominencias óseas, y la base debe ser más ancha que su borde libre para asegurar una correcta vascularización."}, {"tema": "Neuralgia del Trigémino: Toxina Botulínica y Alcohol", "p": "25. En pacientes con neuralgia del trigémino refractaria, ¿cuál es el mecanismo postulado de la Toxina Botulínica tipo A (Wu et al., 2012) y cuáles fueron los resultados clínicos exactos en los 465 pacientes tratados mediante bloqueo del nervio trigémino con alcohol (Han et al., 2017)?", "opts": ["La toxina botulínica actúa exclusivamente sobre fibras motoras masticatorias; en el estudio con alcohol, 52% presentó dolor recurrente a los 3 años.", "La toxina botulínica bloquea irreversiblemente los canales de calcio tipo N; en el bloqueo con alcohol, 90% tuvo alivio definitivo sin recurrencia y 10% presentó fístula de LCR.", "La toxina botulínica modula la liberación local de neuropéptidos nociceptivos como sustancia P, glutamato y péptido relacionado con el gen de la calcitonina (CGRP), inhibiendo la sensibilización central y posiblemente periférica; en el estudio con alcohol (465 pacientes), 46.90% no requirieron tratamiento adicional, 34.20% presentaron dolor recurrente y 18.90% necesitaron complemento farmacológico.", "La toxina botulínica estimula la liberación de sustancia P y glutamato; en el bloqueo con alcohol (n=465), 69% no requirió tratamiento, 18.9% tuvo dolor recurrente y 12.1% requirió complemento."], "ans": 2, "exp": "Toxina botulínica: actúa sobre neuropéptidos como sustancia P, glutamato y péptido relacionado con el gen de la calcitonina (CGRP), inhibiendo sensibilización central y posiblemente periférica. Bloqueo con alcohol en 465 pacientes (Han et al., 2017): 46.90% no requirieron tratamiento, 34.20% dolor recurrente y 18.90% complemento farmacológico."}, {"tema": "Clasificación de colgajos", "p": "26. ¿Cuáles son los 6 tipos de colgajos nombrados según su forma en el temario de Diseño de Colgajo?", "opts": ["Trapezoidal, Triangular, Envuelto, Semilunar, Colgajos creados por incisiones en Y o doble Y, y Colgajos pediculados.", "Trapezoidal, Lineal, Festoneado, En 8, De Wolff y De Boris.", "Circular, Ovalado, En L, En Z, En T invertida y Deslizante coronal.", "Mucoso, Submucoso, Perióstico, Gingival, Palatino y Lingual."], "ans": 0, "exp": "Los 6 tipos de colgajo según su forma son: 1. Trapezoidal, 2. Triangular, 3. Envuelto, 4. Semilunar, 5. Colgajos creados por incisiones en Y o doble Y, y 6. Colgajos pediculados."}, {"tema": "Colgajo triangular", "p": "27. Observe la imagen clínica y esquemática del colgajo levantado en el sector anterior superior. ¿Qué tipo de colgajo representa y cuáles son sus ventajas?", "img": "colgajo_triangular", "opts": ["Colgajo trapezoidal de doble incisión; requiere dos descargas oblicuas divergentes.", "Colgajo triangular; asegura un adecuado aporte sanguíneo, visualización satisfactoria, muy buena estabilidad y aproximación, y es fácilmente modificable con una incisión.", "Colgajo semilunar; su ventaja es no involucrar el margen gingival.", "Colgajo pediculado en puente para comunicación oroantral."], "ans": 1, "exp": "La imagen muestra un colgajo triangular (una incisión horizontal sulcular más una sola descarga vertical oblicua). Sus 4 ventajas son: 1) asegura adecuado aporte sanguíneo, 2) visualización satisfactoria, 3) muy buena estabilidad y aproximación, y 4) fácilmente modificable con una incisión."}, {"tema": "Colgajo trapezoidal", "p": "28. Observe la imagen clínica y el esquema del colgajo quirúrgico. ¿Cómo se denomina este colgajo, cómo se conforma su trazado y cuándo está indicado?", "img": "colgajo_trapezoidal", "opts": ["Colgajo envuelto; indicado cuando no se desean descargas verticales.", "Colgajo triangular simple; indicado cuando se requiere mínima exposición apical.", "Colgajo trapezoidal (doble incisión): una incisión horizontal a lo largo de la encía y dos incisiones verticales oblicuas divergentes hacia el vestíbulo; indicado en procedimientos quirúrgicos extensos y cuando el colgajo triangular no ofrece campo operatorio.", "Colgajo en doble Y; indicado para exostosis palatinas medias."], "ans": 2, "exp": "Es el colgajo trapezoidal (doble incisión): consta de una incisión horizontal gingival y dos incisiones verticales oblicuas hacia el vestíbulo. Se indica en cirugías extensas y cuando el colgajo triangular no brinda suficiente campo operatorio."}, {"tema": "Neuralgia del Trigémino: Tratamiento Quirúrgico", "p": "29. Compare las indicaciones, tasas de éxito y complicaciones entre la Descompresión Microvascular (MVD) y la Radiocirugía con Bisturí de Rayos Gamma (GKRS) según la revisión sistemática de la AAN/EFNS presentada en clase:", "opts": ["Tanto MVD como GKRS se indican como primera elección antes de probar cualquier fármaco anticonvulsivante.", "MVD se indica exclusivamente en pacientes ancianos frágiles sin compresión vascular; GKRS tiene mayor tasa de éxito a 5 años (85%) que la MVD (52%).", "MVD implica craneotomía retrosigmoidea bajo anestesia general para separar la arteria del nervio colocando una compresa (indicada en pacientes sanos con compresión neurovascular en MRI; 90% alivio inicial, 80% sin dolor al año, 75% a 3 años y 73% a 5 años; complicaciones: 4% fístula de LCR, 11% meningitis aséptica, parálisis facial y 7% pérdida de sensibilidad); GKRS es ambulatoria no invasiva aplicando 70–90 Gy en la zona de entrada de la raíz trigeminal (69% sin dolor al año y 52% a los 3 años).", "MVD es ambulatoria no invasiva con dosis de 70–90 Gy y 69% sin dolor a 1 año; GKRS requiere craneotomía retrosigmoidea con 90% de efectividad inicial."], "ans": 2, "exp": "La cirugía se considera tras el fallo de al menos 3 ensayos farmacológicos o efectos adversos inaceptables. MVD (craneotomía retrosigmoidea, pacientes sanos con compresión vascular): 90% alivio inicial, 80% al año, 75% a 3 años, 73% a 5 años (complicaciones: fístula LCR 4%, meningitis aséptica 11%, pérdida sensibilidad 7%). GKRS (no invasiva, 70–90 Gy): 69% sin dolor a 1 año y 52% a 3 años."}, {"tema": "Colgajos pediculados", "p": "30. ¿Cómo se define el 'colgajo bucal' empleado en el cierre de comunicaciones oro-antrales y en qué pacientes se utiliza habitualmente?", "opts": ["Es un colgajo mucoso de espesor parcial sin base vascular.", "Es un colgajo en Y invertida sobre la tuberosidad maxilar.", "Es un típico colgajo trapezoidal creado bucalmente correspondiente al área a abordar, resultado de dos incisiones oblicuas que divergen hacia arriba y se extiende hasta el alveolo; se usa usualmente en pacientes edéntulos.", "Es un colgajo semilunar palatino usado exclusivamente en pacientes dentados jóvenes."], "ans": 2, "exp": "El colgajo bucal para comunicación oro-antral es un típico colgajo trapezoidal creado bucalmente (dos incisiones oblicuas divergentes hacia arriba que se extienden hasta el alveolo), usado usualmente en pacientes edéntulos."}, {"tema": "Cirugía preprotésica / Torus", "p": "31. Observe la secuencia clínica inicial, exposición quirúrgica y cicatrización mostrada en la imagen. ¿Qué patología/procedimiento se ilustra y qué precaución anatómica es fundamental en la región lingual mandibular?", "img": "torus", "opts": ["Alveoloplastia radical con colgajo trapezoidal vestibular.", "Fenestración de caninos inferiores retenidos para tracción ortodóncica.", "Exéresis de torus palatino mediante colgajo semilunar.", "Exposición y exéresis quirúrgica de torus mandibular bilateral; requiere diseño de colgajo mucoperióstico adecuado y protección de los tejidos del piso de boca/conductos submandibulares."], "ans": 3, "exp": "La imagen corresponde a la diapositiva de cirugía preprotésica mostrando el estado inicial, exposición quirúrgica de torus mandibulares bilaterales y cicatrización posterior."}, {"tema": "Hemisección y bicuspidación", "p": "32. ¿En qué consiste exactamente la 'hemisección' de un molar inferior y cómo se denomina el procedimiento cuando se realiza esa misma sección pero NO se elimina ninguno de los dos fragmentos?", "opts": ["Consiste en cortar solo el ápice radicular; si no se extrae se llama apicectomía.", "Se conserva toda la corona intacta y se extrae una raíz; si no se extrae se llama amputación.", "Se elimina toda la corona y se dejan las raíces sumergidas; se llama coronectomía.", "Se divide la corona en dos partes unidas respectivamente a la raíz mesial y distal haciendo el corte en la bifurcación; si no se elimina ninguno de los fragmentos y se separan como dos premolares con fin protésico, se llama bicuspidación."], "ans": 3, "exp": "En la hemisección se divide la corona en dos partes (unidas a raíz mesial y distal) seccionando en la bifurcación. Si no se elimina ninguno de los fragmentos y se separan para convertirlos en dos premolares con aplicación protésica, se denomina bicuspidación."}, {"tema": "Infecciones: Microbiología (Sakamoto vs Heimdahl)", "p": "33. Observe la Tabla 16-2 ('Principales patógenos en las infecciones odontogénicas') comparando los hallazgos de Sakamoto et al. (1998) y Heimdahl et al. (1985). ¿Qué microorganismos predominan en los abscesos odontogénicos cerrados según Sakamoto et al. frente a Heimdahl et al.?", "img": "tabla_sakamoto", "opts": ["En Sakamoto et al. predominan otros estreptococos anaerobios (74%) y Porphyromonas spp. (65%); en Heimdahl et al. predomina Porphyromonas spp. (45%).", "En ambos estudios el microorganismo aislado en más del 80% de los casos es Staphylococcus aureus aerobio estricto.", "En Sakamoto et al. predominan Prevotella spp. (74%), Grupo Streptococcus milleri (65%), Peptostreptococcus spp. (65%) y Fusobacterium spp. (52%), con Porphyromonas spp. en 17%; en Heimdahl et al. destacan Fusobacterium spp. (45%), otros estreptococos anaerobios (38%) y Prevotella spp. (35%).", "En Sakamoto et al. Fusobacterium spp. representa solo el 9% y el Grupo Streptococcus milleri el 17%."], "ans": 2, "exp": "Según la Tabla 16-2: Sakamoto et al. (1998): Prevotella spp. 74%, Grupo Streptococcus milleri 65%, Peptostreptococcus spp. 65%, Fusobacterium spp. 52%, Porphyromonas spp. 17%, otros estreptococos anaerobios 9%. Heimdahl et al. (1985): Fusobacterium spp. 45%, otros estreptococos anaerobios 38%, Prevotella spp. 35%, Grupo S. milleri 31%, Peptostreptococcus spp. 31%."}, {"tema": "Contraindicaciones de cirugía radicular conservadora", "p": "34. Según el cuadro de contraindicaciones para hemisección y amputación radicular, ¿cuáles son los tres grandes grupos de criterios que contraindican estos procedimientos?", "opts": ["1) Edad mayor a 40 años, 2) Uso de anestesia troncular, 3) Presencia de restauraciones de amalgama.", "1) Diámetro de sutura 3-0, 2) Colgajo triangular, 3) Irrigación con suero fisiológico.", "1) Raíz distal curva, 2) Antagonista natural, 3) Ausencia de terceros molares.", "1) Problemas de la raíz a conservar (corta/fina, obstáculos endodóncicos insuperables, pérdida ósea extensa), 2) Criterio periodontal (afectación de bifurcación, movilidad muy importante), 3) Problemas del paciente (locales como mala higiene bucal, o sistémicos)."], "ans": 3, "exp": "Las contraindicaciones se agrupan en: 1) Problemas de la raíz a conservar (corta o fina, obstáculos endodóncicos insuperables, pérdida ósea muy extensa); 2) Criterio periodontal (afectación de la bifurcación, movilidad muy importante); y 3) Problemas del paciente (locales como mala higiene bucal o sistémicos)."}, {"tema": "Caso Clínico: Prescripción en Comorbilidades", "p": "35. CASO CLÍNICO 4: Tras realizar una odontosección y osteotomía de un tercer molar inferior en un paciente con enfermedad renal crónica (ERC) estadio 4 y antecedentes de úlcera péptica, usted debe prescribir analgesia y ajustar el manejo farmacológico. De acuerdo con la diapositiva 'Anestesia local y prescripción', ¿cuál es la precaución correcta?", "opts": ["Prescribir AINE a dosis máximas durante 7 días como primera línea absoluta.", "Prescribir opioides potentes sin ajuste de dosis para evitar el uso de paracetamol.", "Administrar anestesia local sin aspirar previamente para acelerar el bloqueo troncular.", "Tener cautela con los AINE (contraindicados/precaución extrema en ERC, cirrosis, úlcera, insuficiencia cardiaca y anticoagulación), valorar paracetamol (revisando hepatopatía y alcohol) y ajustar opioides/antibióticos a la función renal cuando corresponda."], "ans": 3, "exp": "La diapositiva 'Anestesia local y prescripción' indica: 'Paracetamol: valorar hepatopatía y alcohol; AINE: cautela en ERC, cirrosis, úlcera, insuficiencia cardiaca y anticoagulación. Opioides: minimizar en AOS/EPOC y ajustar en ERC/hepatopatía; ajustar antibióticos a función renal cuando corresponda.'"}, {"tema": "Epidemiología de retenciones", "p": "36. Epidemiológicamente, ¿cuáles son los dientes retenidos con mayor frecuencia y cuáles constituyen una de las retenciones más relevantes por su impacto estético, funcional y periodontal?", "opts": ["Los incisivos laterales superiores son los más frecuentes; los terceros molares tienen mayor impacto estético.", "Los terceros molares son los dientes retenidos con mayor frecuencia; los caninos maxilares constituyen una de las retenciones más relevantes por su impacto estético, funcional y periodontal.", "Los primeros molares mandibulares son los más frecuentes; los segundos premolares tienen mayor impacto estético.", "Los mesiodens son más frecuentes que los terceros molares en adultos."], "ans": 1, "exp": "Los terceros molares son los retenidos con mayor frecuencia, mientras que los caninos maxilares destacan por su gran impacto estético, funcional y periodontal. Además, no debe asumirse que toda pieza no erupcionada es patológica sin valorar edad dental, cronología y desarrollo radicular."}, {"tema": "Infecciones: Diseminación Anatómica y Fase de Absceso", "p": "37. Según la presentación de Infecciones Odontogénicas del Dr. Fernando Ayala, ¿qué dos factores anatómicos determinan la localización hacia donde se disemina la infección de una pieza dental y cuáles son las características clínicas de la 'Fase de Absceso'?", "opts": ["Los dos factores son la edad del paciente y el tipo de antibiótico; la fase de absceso dura 0–3 días con consistencia pétrea y predominio aerobio.", "Los dos factores son la vascularización pulpar y el pH salival; la fase de absceso carece de colección purulenta y presenta bordes difusos.", "Los dos factores son el calibre de la aguja anestésica y la presencia de torus; la fase de absceso tiene mayor severidad sistémica que la celulitis.", "Los dos factores son el grosor del hueso que rodea el ápice dental y la relación de la perforación ósea con las inserciones musculares; la fase de absceso se presenta clínicamente blanda/fluctuante en la zona central, de 3–5 / 5–7 días, con predominio de bacterias mayormente anaerobias."], "ans": 3, "exp": "La localización de una infección odontogénica se determina por: 1) El grosor del hueso que rodea el ápice dental, y 2) La relación del sitio de perforación con las inserciones musculares. La fase de absceso se presenta blanda/fluctuante en la zona central (5–7 días / 3–5 días en tabla) con bacterias mayormente anaerobias."}, {"tema": "Terceros molares: Indicaciones y vigilancia", "p": "38. Respecto al manejo de terceros molares completamente asintomáticos y libres de enfermedad, ¿cuál es la recomendación clínica basada en evidencia presentada en el curso?", "opts": ["Realizar extracción profiláctica rutinaria en todos los pacientes antes de los 25 años.", "Realizar coronectomía preventiva en todos los terceros molares asintomáticos.", "No recomendar la extracción profiláctica rutinaria; si se conserva, mantener vigilancia clínica activa, educación sobre signos de alarma y control radiográfico individualizado.", "Dar de alta definitiva sin controles radiográficos mientras no exista dolor."], "ans": 2, "exp": "No se recomienda la extracción profiláctica rutinaria de terceros molares completamente asintomáticos y libres de enfermedad. Si se conservan, requieren vigilancia clínica activa, educación sobre signos de alarma y control radiográfico individualizado (documentado)."}, {"tema": "Terceros molares: Riesgo neurológico", "p": "39. En la radiografía panorámica preoperatoria de un tercer molar inferior, ¿qué signos radiográficos alertan sobre proximidad íntima al conducto dentario inferior y justifican valorar un CBCT?", "opts": ["Oscurecimiento o estrechamiento radicular, y desviación o interrupción de las corticales del conducto.", "Ensanchamiento del espacio del ligamento periodontal coronario y taurodontismo.", "Reabsorción externa de la corona del segundo molar únicamente.", "Presencia de un odontoma compuesto en la región anterior maxilar."], "ans": 0, "exp": "Los signos panorámicos de proximidad al conducto dentario inferior son: oscurecimiento/estrechamiento radicular y desviación o interrupción de corticales. Se solicita CBCT si la imagen convencional plantea relación íntima y el resultado puede modificar la técnica quirúrgica."}, {"tema": "Terceros molares: Coronectomía", "p": "40. ¿En qué casos seleccionados se valora realizar una coronectomía en un tercer molar inferior y qué riesgos específicos deben explicarse previamente al paciente?", "opts": ["En dientes anquilosados sin relación con el conducto; riesgo de alveolitis seca.", "En casos seleccionados con raíces en contacto estrecho con el conducto dentario inferior y diente vital; se debe explicar migración radicular, infección, necesidad de seguimiento y posibilidad de cirugía secundaria.", "En terceros molares con necrosis pulpar y lesión periapical activa; riesgo de fractura mandibular.", "En todos los terceros molares superiores cercanos al seno maxilar; riesgo de sinusitis crónica."], "ans": 1, "exp": "La coronectomía se valora en casos seleccionados con raíces en contacto estrecho con el conducto dentario inferior y diente vital. Deben explicarse la posible migración radicular, infección, necesidad de seguimiento y posibilidad de cirugía secundaria (además del riesgo de parestesia del nervio alveolar inferior y lesión del nervio lingual)."}, {"tema": "Caso Clínico: Drenaje Extraoral y Dren de Penrose", "p": "41. CASO CLÍNICO: Observe la secuencia clínica quirúrgica mostrada en la figura (tumefacción submandibular fluctuante, incisión cutánea submandibular con hoja de bisturí y colocación de drenaje laminar amarillo tipo Penrose). ¿Cuál es la finalidad quirúrgica de este procedimiento y por qué no debe sustituirse por antibioticoterapia aislada?", "img": "drenaje_extraoral", "opts": ["Su finalidad es realizar una biopsia incisional de glándula submandibular; los antibióticos curan el absceso en 48 horas sin necesidad de incisión.", "Su finalidad es la incisión y drenaje quirúrgico del espacio fascial comprometido dejando un dren (Penrose) para evacuar la colección purulenta, descomprimir los tejidos y permitir la oxigenación del medio anaerobio; el antibiótico puede frenar la infección pero NO curarla sin eliminar la causa (endodoncia o extracción) y drenar el pus.", "Su finalidad es cerrar herméticamente la piel por primera intención sin dejar vía de salida para evitar cicatriz.", "Su finalidad es aplicar toxina botulínica percutánea en el nervio trigémino; el drenaje está contraindicado cuando existe colección purulenta."], "ans": 1, "exp": "Las fotografías de la clase muestran el drenaje quirúrgico extraoral submandibular de un absceso odontogénico con colocación de dren de Penrose. Como enfatiza la diapositiva: 'La endodoncia de una pulpa necrótica o la extracción de la pieza dental debería resolver el problema. El tratamiento de antibiótico puede frenar la infección pero No curarla.'"}, {"tema": "Terceros molares: Colgajos", "p": "42. ¿Cuándo se prefiere un colgajo en sobre (envolvente) frente a un colgajo triangular en la cirugía del tercer molar inferior?", "opts": ["El colgajo en sobre se usa cuando se requiere máxima exposición apical profunda; el triangular cuando no hay impacto óseo.", "Ambos colgajos están contraindicados en terceros molares retenidos.", "El colgajo triangular lleva descarga distal hacia la rama ascendente; el colgajo en sobre lleva dos descargas verticales.", "El colgajo en sobre/envolvente se emplea para acceso posterior y vestibular sin descarga cuando la exposición lo permite; el colgajo triangular (con descarga mesial) se usa cuando se necesita mayor visibilidad y movilidad del colgajo."], "ans": 3, "exp": "El colgajo en sobre/envolvente brinda acceso posterior y vestibular sin descarga cuando la exposición es suficiente; el colgajo triangular añade una descarga mesial cuando se requiere mayor visibilidad y movilidad, evitando descargas que comprometan papilas, vascularización o estructuras anatómicas."}, {"tema": "Caninos retenidos: Diagnóstico", "p": "43. ¿Cuál es la tétrada de signos clínicos sugestivos de un canino maxilar retenido y qué variables deben valorarse para establecer su pronóstico?", "opts": ["Giroversión de premolares, agenesia de terceros molares y torus palatino.", "Ausencia de eminencia canina, persistencia del canino temporal, retraso eruptivo y desplazamiento del incisivo lateral; se valora sector, angulación, altura, posición vestibulopalatina, espacio y morfología radicular.", "Fístula vestibular, parestesia mentoniana, trismo y pericoronaritis.", "Movilidad del primer molar, diastema central, mordida abierta y dolor nocturno."], "ans": 1, "exp": "Los signos son: ausencia de eminencia canina, persistencia del temporal, retraso eruptivo y desplazamiento del incisivo lateral. Se localiza con palpación, radiografías y CBCT (para relación radicular y reabsorción), valorando sector, angulación, altura, posición vestibulopalatina, espacio y morfología radicular."}, {"tema": "Caninos retenidos: Pronóstico y manejo", "p": "44. ¿Qué hallazgos confieren un pronóstico 'reservado' a un canino retenido y qué tratamiento interceptivo puede aplicarse en pacientes jóvenes seleccionados?", "opts": ["Pronóstico reservado: paciente cooperador; tratamiento interceptivo con autotrasplante inmediato.", "Pronóstico reservado: raíz recta y ápice abierto; tratamiento interceptivo con coronectomía.", "Pronóstico reservado: posición horizontal alta, ápice desplazado, anquilosis, reabsorción extensa o falta de espacio. Tratamiento interceptivo: extracción del canino temporal en pacientes jóvenes seleccionados y control de espacio.", "Posición superficial vertical; tratamiento interceptivo con extracción del incisivo lateral."], "ans": 2, "exp": "El pronóstico es reservado ante posición horizontal alta, ápice desplazado, anquilosis, reabsorción extensa o falta de espacio. El tratamiento interceptivo consiste en la extracción del canino temporal en pacientes jóvenes seleccionados con control de espacio. La extracción del canino permanente nunca es primera opción si es razonablemente conservable."}, {"tema": "Antibióticos: Mecanismo de Acción (Penicilinas)", "p": "45. ¿Cuál es el mecanismo de acción molecular exacto mediante el cual las penicilinas inhiben la proliferación bacteriana y con qué otras familias de antibióticos comparten estructura química, farmacología y particularidades inmunitarias?", "opts": ["Se unen reversiblemente a la subunidad ribosómica 30S bloqueando la translocación peptídica; comparten características con macrólidos y lincosamidas.", "Bloquean la síntesis de ácido fólico mediante inhibición de la dihidropteroato sintetasa; comparten características con tetraciclinas y aminoglucósidos.", "Inhiben la proliferación bacteriana por interferencia con la reacción de transpeptidación en la síntesis de la pared celular bacteriana (capa externa rígida que rodea a la membrana citoplásmica); comparten características químicas, mecanismos de acción, farmacología y particularidades inmunitarias con las cefalosporinas y carbapenémicos.", "Inhiben la ADN girasa y la topoisomerasa IV bacteriana; comparten características con fluoroquinolonas y metronidazol."], "ans": 2, "exp": "Textualmente de la diapositiva 'Penicilinas': 'Inhiben la proliferación bacteriana por interferferencia con la reacción de transpeptidación en la síntesis de la pared celular bacteriana, una capa externa rígida que rodea por completo a la membrana citoplásmica. Las penicilinas comparten características químicas, mecanismos de acción, farmacología y particularidades inmunitarias con las cefalosporinas, carbapenémicos.'"}, {"tema": "Incisivos y premolares retenidos", "p": "46. En pacientes jóvenes con incisivos o premolares retenidos por un obstáculo mecánico (mesiodens, odontoma o persistencia de temporales), ¿cuál es la conducta conservadora inicial y cuándo se recurre a exposición/tracción?", "opts": ["Colocar un implante inmediato sin retirar el odontoma.", "Extraer inmediatamente el diente permanente retenido junto con el obstáculo.", "Realizar hemisección del diente temporal y esperar hasta los 30 años.", "Eliminar el obstáculo y mantener o recuperar el espacio en la arcada (lo cual puede permitir la erupción espontánea en pacientes jóvenes); si no erupciona o la trayectoria es desfavorable, recurrir a exposición abierta/cerrada y tracción ortodóncica."], "ans": 3, "exp": "Tanto en incisivos (asociados a mesiodens, odontomas, trauma de temporales, pérdida de espacio o dilaceración) como en premolares (persistencia de temporales, falta de espacio), eliminar el obstáculo y recuperar espacio en pacientes jóvenes puede permitir la erupción espontánea; de lo contrario, se indica exposición y tracción ortodóncica."}, {"tema": "Principios generales de extracción de retenidos", "p": "47. De acuerdo con los 'Principios generales de extracción de cualquier diente retenido', ante una resistencia mecánica que impide la salida de la pieza, ¿cuál es la conducta quirúrgica correcta?", "opts": ["Compensar la resistencia aplicando mayor fuerza de palanca con elevadores rectos.", "Realizar luxación ciega antes de completar la osteotomía.", "Ampliar las incisiones verticales sobre las prominencias óseas para aumentar la palanca.", "Identificar qué hueso o estructura impide la salida (no compensar con fuerza) y crear una vía de salida mediante osteotomía conservadora y odontosección cuando reduzca el trauma."], "ans": 3, "exp": "Los principios generales indican: acceso suficiente (base amplia), identificar qué hueso o estructura impide la salida sin compensar con fuerza, crear vía de salida mediante osteotomía conservadora y odontosección cuando reduzca el trauma, proteger estructuras vecinas, irrigar, inspeccionar, regularizar solo si es necesario, hemostasia y cierre sin tensión."}, {"tema": "Caso Clínico: Selección de Sutura (Monocryl vs Nylon)", "p": "48. CASO CLÍNICO 5: En un procedimiento quirúrgico bucal se necesita aproximar un tejido blando sin tensión durante un periodo largo, con mínima reacción tisular y gran flexibilidad para un anudado cómodo, evitando tener que retirar los puntos. ¿Qué material de sutura de las diapositivas cumple estas especificaciones, cuánto pierde de fuerza tensil en las primeras dos semanas y en cuántos días completa su hidrólisis lenta?", "opts": ["Catgut Simple: mantiene fuerza 5–7 días y se digiere enzimáticamente en 3–5 días.", "PGA: pierde 35% a las dos semanas y se reabsorbe entre los 56 y 70 días.", "Poliglecaprone (Monocryl): monofilamento violeta o transparente con reacción mínima, indicado en aproximación de tejido sin tensión por periodo largo; pierde 50–60% de fuerza tensil la primera semana y 20–30% la segunda semana, reabsorbiéndose por hidrólisis lenta entre los 91 y 119 días.", "Monofilamento de Nylon: sintético no reabsorbible que requiere 4 o 5 nudos por su rigidez."], "ans": 2, "exp": "Poliglecaprone (Monocryl) es monofilamento, violeta o transparente, de gran flexibilidad, pierde 50% a 60% de fuerza tensil en la 1ª semana y 20% a 30% en la 2ª semana, se reabsorbe por hidrólisis lenta entre 91 y 119 días, produce reacción mínima y está indicado en aproximación de tejido sin tensión por un periodo largo (contraindicado donde se requiera tensión y aproximación muy extensa)."}, {"tema": "Integración: Selección de material", "p": "49. Durante una intervención quirúrgica bucal donde se requiere afrontar tejido muscular profundo sometido a tracción moderada durante 2 semanas, pero NO se desea una aproximación extendida a largo plazo, ¿qué material reabsorbible sintético de las diapositivas cumple exactamente con esta indicación y contraindicación?", "opts": ["Politetrafluoroetileno expandido (PTFE).", "Monofilamento de Nylon 10-0.", "Seda trenzada natural.", "Ácido Poliglicólico (PGA) de color violeta."], "ans": 3, "exp": "La ficha de PGA establece explícitamente: 'Indicado para: resistir la tensión muscular' y 'Contraindicado en: cuando se requiera una aproximación extendida de los tejidos' (pierde 35% de fuerza a las 2 semanas y 60% a las 3 semanas)."}, {"tema": "Integración: Instrumental y Agujas", "p": "50. Si un cirujano utiliza una aguja de punta cónica o de sección redonda para suturar un colgajo mucoperióstico resistente o piel, ¿por qué esta elección es biomecánicamente inadecuada según la clasificación por punta?", "opts": ["Porque la punta cónica tiene tres filos cortantes que desgarran los vasos sanguíneos.", "Porque la punta cónica o de sección redonda está diseñada para tejidos blandos delicados (peritoneo, pared intestinal, vasos sanguíneos), mientras que los tejidos resistentes requieren agujas de punta cortante (pirámide triangular de corte convencional o reverso).", "Porque la punta cónica es de ojo simple y no existe en presentación atraumática.", "Porque la punta cónica es exclusiva para oftalmología."], "ans": 1, "exp": "Las agujas de punta cónica/sección redonda se emplean en peritoneo, pared intestinal y vasos sanguíneos; para tejidos resistentes se emplean agujas de punta cortante en forma de pirámide triangular (corte convencional o reverso)."}, {"tema": "Técnicas de sutura: Comparativa", "p": "51. Compare la dirección de entrada y salida de la aguja en el punto colchonero horizontal frente al punto en 8. ¿Cuál es la diferencia geométrica clave en el trayecto del hilo?", "opts": ["En el colchonero horizontal la aguja realiza dos pasadas paralelas y a la misma profundidad (reentrando en el mismo lado lingual/palatino a 5–10 mm de la primera salida), mientras que en el punto en 8 el hilo cruza diagonalmente sobre la superficie de la herida formando una figura de '8' o 'X'.", "El punto en 8 se anuda en palatino y el colchonero horizontal nunca se anuda.", "El colchonero horizontal invagina los bordes y el punto en 8 los everte.", "En ambos el hilo cruza en diagonal por encima de la herida formando una X."], "ans": 0, "exp": "El colchonero horizontal (en U) realiza dos pasadas paralelas reentrando en el mismo lado lingual/palatino a 5–10 mm para evertir bordes y repartir tensión; el punto en 8 cruza el hilo diagonalmente sobre la superficie de la herida (mesiovestibular -> distolingual -> mesiolingual -> distovestibular)."}, {"tema": "Diseño de colgajos: Errores clínicos", "p": "52. Un operador diseña un colgajo trapezoidal cuya base apical es más estrecha que el margen gingival libre y traza las incisiones verticales exactamente sobre las eminencias caninas. ¿Qué dos complicaciones directas provocará este diseño?", "opts": ["Exceso de aporte vascular y formación de torus vestibular.", "Isquemia/necrosis del colgajo por compromiso de la vascularización (al tener base estrecha) y dehiscencia o fenestración sobre las prominencias óseas (al no ubicar las incisiones entre las concavidades óseas).", "Parestesia permanente del nervio lingual y migración radicular.", "Aceleración de la fase de remodelación y disminución de la tensión."], "ans": 1, "exp": "La base más ancha que el borde libre asegura la vascularización; si es más estrecha compromete el riego sanguíneo. Las incisiones verticales deben ir entre las concavidades óseas y jamás sobre salientes o prominencias óseas."}, {"tema": "Caso Clínico: Aguja Convencional vs Corte Reverso", "p": "53. CASO CLÍNICO 6: Durante una cirugía mucogingival periodontal, un estudiante intenta suturar una papila interdental delgada utilizando una aguja cortante convencional (con el tercer lado cortante ubicado en el interior de la curvatura de la aguja) y observa que el tejido gingival se desgarra al traccionar el hilo. ¿Por qué ocurrió este accidente según las diapositivas?", "opts": ["Porque en periodoncia están indicadas exclusivamente las agujas de punta de espátula oftalmológica.", "Porque las agujas de corte reverso carecen de lados cortantes.", "Porque debió emplearse un hilo de calibre 2 en lugar de 4-0.", "Porque las agujas convencionales tienen el tercer lado cortante por dentro de la curvatura y no se utilizan en odontología debido al riesgo de que el tejido se desgarre; en periodoncia deben usarse agujas de corte reverso."], "ans": 3, "exp": "Las diapositivas indican textualmente: 'Aguja Convencional: Tres lados cortantes, el tercero está por dentro de la aguja. No se utilizan en odontología, ya que se corre el riesgo de que el tejido se desgarre.' En cambio, la Aguja de Corte Reverso es la más común usada en periodoncia."}, {"tema": "Secuencia de exodoncia quirúrgica", "p": "54. En la diapositiva de 'Diseño de Colgajo - Exodoncia Quirúrgica', ¿cuál es la secuencia completa de tiempos operatorios descrita desde la apertura hasta el cierre?", "opts": ["Avulsión, regularización ósea, incisión y sutura.", "Despegamiento de espesor parcial, odontosección, coronectomía y cicatrización por segunda intención.", "Incisión, despegamiento de un colgajo mucoperióstico, ostectomía, avulsión y reparación de la zona operatoria con regularización ósea, curetaje y sutura.", "Osteotomía, incisión, avulsión, curetaje y despegamiento."], "ans": 2, "exp": "La secuencia textual es: 'Incisión, despegamiento de un colgajo mucoperióstico, ostectomía, avulsión y reparación de la zona operatoria con regularización ósea, curetaje y sutura.'"}, {"tema": "Antibióticos: Mecanismos de Resistencia Bacteriana", "p": "55. Según el diagrama de 'Mecanismos desarrollados por las bacterias' frente a los antibióticos, ¿cuáles son los cuatro mecanismos específicos descritos y cuál es la función de los inhibidores de beta-lactamasas?", "opts": ["1) Dificultar la llegada del antibiótico al punto diana mediante bombeo activo (eflujo) fuera de la célula (observado en cavidad bucal), 2) Modificación de las PBP ('penicillin-binding proteins'), 3) Modificación del locus de acción ribosómica, y 4) Inactivar enzimáticamente el antibiótico mediante beta-lactamasas; los inhibidores de lactamasas bloquean estas enzimas (como las producidas por estafilococos).", "1) Mutación de canales de sodio, 2) Síntesis de sustancia P, 3) Formación de biofilm de fibrina, 4) Resistencia cruzada con AINE; los inhibidores de lactamasas actúan sobre virus.", "1) Fagocitosis del antibiótico, 2) Quelación con calcio óseo, 3) Oxidación hepática, 4) Excreción salival; los inhibidores de lactamasas bloquean la subunidad 50S.", "1) Estimular la transpeptidación, 2) Aumentar la permeabilidad de membrana, 3) Hidrolizar el ácido fólico, 4) Activar el complemento; los inhibidores de lactamasas destruyen la pared celular directamente."], "ans": 0, "exp": "Los 4 mecanismos bacterianos son: 1) Dificultar la llegada al punto diana por bombeo activo fuera de la célula (observado en cavidad bucal); 2) Modificación de las PBP (proteínas ligadoras de penicilinas); 3) Modificación del locus de acción ribosómica; 4) Inactivar enzimáticamente el antibiótico (lo más usual son las beta-lactamasas). Los inhibidores de lactamasas son inhibidores potentes de muchas lactamasas bacterianas como las producidas por estafilococos."}, {"tema": "Calibres de sutura: Escala numérica", "p": "56. Ordene los siguientes calibres de material de sutura de MAYOR grosor (más grueso) a MENOR grosor (más delgado) según el esquema de calibres:", "opts": ["5 > 2 > 0 > 2-0 > 4-0 > 6-0", "0 > 2 > 5 > 2-0 > 4-0 > 6-0", "6-0 > 4-0 > 2-0 > 0 > 2 > 5", "2-0 > 4-0 > 6-0 > 0 > 2 > 5"], "ans": 0, "exp": "Según el diagrama 'Calibre del material de sutura': hacia lo grueso aumenta el número entero (5, 4, 3, 2, 1, 0) y hacia lo delgado aumenta el número de ceros (2-0, 3-0, 4-0, 5-0, 6-0 hasta 12-0)."}, {"tema": "Hemisección vs Bicuspidación", "p": "57. Un primer molar inferior presenta lesión endodóncica severa en la bifurcación pero ambas raíces (mesial y distal) poseen buen soporte óseo individual, longitud adecuada y ausencia de movilidad. Si se realiza la sección en la bifurcación dividiendo la corona en dos y se conservan AMBOS fragmentos como dos premolares independientes para rehabilitación protésica, ¿qué procedimiento se ejecutó?", "opts": ["Coronectomía.", "Amputación radicular.", "Exodoncia quirúrgica con colgajo trapezoidal.", "Bicuspidación (variante conservadora de la hemisección donde no se elimina ninguno de los dos fragmentos dentarios)."], "ans": 3, "exp": "La bicuspidación ocurre cuando se realiza la hemisección (división en la bifurcación en dos fragmentos corona-raíz) y no se elimina ninguno de los dos fragmentos, separándolos y convirtiéndolos en dos premolares con aplicación protésica."}, {"tema": "Amputación radicular: Técnica", "p": "58. Al realizar la amputación radicular de la raíz distal de un primer molar inferior para conservar la raíz mesial, ¿qué precaución quirúrgica específica enfatiza el texto respecto al hueso alveolar?", "opts": ["Realizar una ostectomía amplia alrededor de la raíz mesial para facilitar la higiene.", "Seccionar la corona por la mitad antes de extraer la raíz distal.", "Eliminar toda la tabla cortical lingual.", "Procurar limitar al máximo la ostectomía con el fin de no perder soporte óseo para la raíz mesial."], "ans": 3, "exp": "El texto señala que en la amputación radicular de primeros molares inferiores donde se conserva la raíz mesial, 'actuaremos procurando limitar al máximo la ostectomía con el fin de no perder soporte óseo para la raíz mesial'."}, {"tema": "Terceros molares: Perla clínica de odontosección", "p": "59. Según la perla clínica sobre la secuencia quirúrgica del tercer molar inferior, ¿cuál es el doble beneficio biomecánico de realizar una odontosección bien planificada?", "opts": ["Suele reducir la fuerza necesaria (evitando trauma al segundo molar) y disminuye el sacrificio óseo (ostectomía más conservadora).", "Convierte una retención intraósea en una erupción espontánea.", "Evita el uso de irrigación y elimina la necesidad de sutura.", "Permite extraer el molar sin levantar colgajo mucoperióstico."], "ans": 0, "exp": "La perla clínica indica textualmente: 'La odontosección bien planificada suele reducir la fuerza necesaria y el sacrificio óseo.'"}, {"tema": "Terceros molares: Vigilancia clínica", "p": "60. Un paciente de 26 años presenta un tercer molar inferior totalmente retenido, sin caries, sin lesión quística folicular, sin daño periodontal al segundo molar y completamente asintomático. Usted decide no extraerlo y mantenerlo en observación. ¿Qué principio clínico respalda el seguimiento documental?", "opts": ["La ausencia de síntomas equivale siempre a ausencia de enfermedad.", "Todo tercer molar retenido produce quiste dentígero en menos de 1 año.", "Solo se documenta si el paciente desarrolla parestesia.", "La ausencia de síntomas no equivale a ausencia de enfermedad; por ello la vigilancia debe ser activa, documentada, con educación sobre signos de alarma y control radiográfico individualizado."], "ans": 3, "exp": "Tanto en 'Consecuencias de una pieza retenida' como en 'Terceros molares: indicaciones y vigilancia' se recalca que 'la ausencia de síntomas no equivale/excluye enfermedad; la vigilancia debe ser documentada'."}, {"tema": "Caso Clínico: Complicaciones de Colgajos", "p": "61. CASO CLÍNICO 7: A las 4 semanas de realizar una apicectomía en el sector anterosuperior mediante un colgajo trapezoidal de doble incisión vertical sobre dientes con coronas protésicas previas, el paciente consulta por exposición de los márgenes cervicales de las restauraciones. Según las desventajas descritas en las diapositivas para los colgajos triangular y trapezoidal, ¿qué secuela periodontal se produjo?", "img": "colgajo_trapezoidal", "opts": ["Necrosis de la arteria palatina mayor.", "Hiperplasia gingival papilar por exceso de aporte sanguíneo.", "Supuración crónica por falta de puntos de referencia.", "Un defecto en la encía adherida consistente en recesión gingival (desventaja compartida por los colgajos trapezoidal y triangular al involucrar el margen gingival)."], "ans": 3, "exp": "Tanto en 'Colgajo Trapezoidal: Desventajas' ('Produce un defecto en la encía adherida: recesión gingival') como en 'Colgajo Triangular: Desventajas' ('1. Acceso limitado a raíces largas, 2. Se crea tensión cuando el colgajo es sostenido con un retractor, 3. Esto causa un defecto en la encía adherida'), se señala la recesión gingival como desventaja."}, {"tema": "Caninos retenidos: Perla clínica", "p": "62. ¿Cuál es la regla de oro (Perla Clínica) respecto a la exodoncia de un canino permanente retenido?", "opts": ["Preferir siempre el autotrasplante sobre la tracción ortodóncica.", "La extracción del canino permanente no debe ser la primera opción si existe posibilidad razonable de conservarlo.", "Extraer siempre el canino retenido antes de tomar una radiografía o CBCT.", "Extraer siempre el canino permanente si el canino temporal está firme en boca."], "ans": 1, "exp": "La perla clínica de opciones terapéuticas establece: 'La extracción del canino permanente no debe ser la primera opción si existe posibilidad razonable de conservarlo.'"}, {"tema": "Caninos retenidos: Opciones terapéuticas", "p": "63. ¿Cuál es el espectro completo de las 5 opciones terapéuticas descritas para el manejo de un canino retenido?", "opts": ["Observación, tratamiento interceptivo, exposición quirúrgica más tracción ortodóncica, extracción del canino permanente, y autotrasplante o alternativas protésicas.", "Exodoncia del incisivo lateral, marsupialización, férula oclusal, láser y observación.", "Coronectomía, hemisección, bicuspidación, amputación radicular y apicectomía.", "Colgajo semilunar, punto en 8, sutura continua, osteotomía lingual y vigilancia."], "ans": 0, "exp": "Las 5 opciones terapéuticas para caninos retenidos son: 1) Observación, 2) Tratamiento interceptivo (extracción del temporal), 3) Exposición quirúrgica + tracción ortodóncica, 4) Extracción del canino permanente, y 5) Autotrasplante o alternativas protésicas."}, {"tema": "Supernumerarios y odontomas", "p": "64. Respecto a los mesiodens y odontomas como obstáculos eruptivos, ¿cuál es su localización y mecanismo de acción más frecuente, y qué debe preservarse durante su remoción quirúrgica?", "opts": ["Los odontomas se ubican exclusivamente en el seno maxilar; se retiran mediante luxación ciega.", "Los mesiodens provocan hemisección espontánea de los incisivos centrales.", "Los mesiodens son supernumerarios frecuentes en la región anterior maxilar que bloquean incisivos, y los odontomas actúan como barrera mecánica; al retirarlos se debe procurar la preservación de folículo, raíces y corticales cuando sea posible.", "Los mesiodens aparecen en la región molar mandibular; se debe eliminar todo el folículo del diente permanente."], "ans": 2, "exp": "Los mesiodens son frecuentes en la región anterior maxilar bloqueando incisivos; los odontomas actúan como barrera mecánica. Su manejo exige localizar la lesión con imagen apropiada y retirar el obstáculo preservando folículo, raíces y corticales cuando sea posible, seguido de seguimiento de erupción."}, {"tema": "Incisivos retenidos", "p": "65. ¿Cuáles son las 5 causas frecuentes de retención de incisivos enumeradas en el temario y cuándo está indicada la extracción del incisivo retenido?", "opts": ["Causas: mesiodens/supernumerarios, odontoma, trauma de temporales, pérdida de espacio y dilaceración; extracción cuando el diente es inviable, presenta patología o tiene pronóstico periodontal/ortodóncico muy pobre.", "Causas: agenesia de caninos, hipertrofia gingival, frenillo lingual, macroglosia y trauma oclusal.", "Causas: torus palatino, comunicación oroantral, alveolitis, parestesia y quiste radicular; extracción profiláctica.", "Causas: caries, pulpitis, gingivitis, bruxismo y fluorosis; extracción siempre que exista mesiodens."], "ans": 0, "exp": "Las causas frecuentes de incisivos retenidos son: mesiodens/supernumerarios, odontoma, trauma de temporales, pérdida de espacio y dilaceración. Se extrae cuando es inviable, presenta patología o tiene pronóstico periodontal/ortodóncico muy pobre."}, {"tema": "Premolares retenidos", "p": "66. En la evaluación prequirúrgica de premolares retenidos, ¿qué estructuras anatómicas críticas deben evaluarse según su localización maxilar o mandibular?", "opts": ["Arteria palatina mayor y glándula parótida.", "Relación con raíces de dientes vecinos, seno maxilar (en maxilar) y canal mandibular (en mandíbula).", "Articulación temporomandibular y apófisis coronoides.", "Piso nasal y conducto nasolagrimal exclusivamente."], "ans": 1, "exp": "En premolares retenidos (relacionados con persistencia de molares temporales, falta de espacio, desviación eruptiva y obstáculos) se debe evaluar la relación con raíces de dientes vecinos, seno maxilar y canal mandibular según localización."}, {"tema": "Sutura: Punto simple vs Punto en 8", "p": "67. Si tras una exodoncia unitaria simple con bordes gingivales íntegros y sin tensión significativa se desea afrontar la herida, ¿qué técnica se indica y qué material se usa generalmente?", "opts": ["Colchonero horizontal con alambre quirúrgico.", "Punto simple ayudado siempre con pinza Adson, usando generalmente hilo no reabsorbible (seda o nylon) de calibre fino (o reabsorbible como catgut).", "Punto en 8 con aguja de espátula.", "Sutura continua entrelazada con calibre 1."], "ans": 1, "exp": "El punto simple está indicado para cierre de incisiones cortas, colgajos de pequeño recorrido, extracciones unitarias y zonas sin tensión significativa, ayudado siempre con pinza de Adson y usando generalmente hilo no reabsorbible (seda o nylon) de calibre fino (o catgut)."}, {"tema": "Caso Clínico: Canino Retenido (Técnica Abierta)", "p": "68. CASO CLÍNICO 8: Paciente adolescente de 14 años presenta un canino maxilar derecho retenido en posición vestibular superficial, con espacio adecuado en la arcada y corona palpable justo bajo la mucosa alveolar. Se decide realizar exposición quirúrgica mediante 'técnica abierta'. ¿Qué maniobra quirúrgica del colgajo es clave para proteger el periodonto y qué riesgos específicos deben informarse?", "opts": ["Retirar hueso de forma conservadora hasta descubrir corona suficiente y reposicionar el colgajo apicalmente cuando corresponda para preservar encía queratinizada; informar riesgos de recesión, pérdida de encía adherida, cicatriz, exposición excesiva y compromiso estético.", "Extraer el incisivo lateral adyacente para permitir la erupción espontánea.", "Realizar odontosección coronal y dejar las raíces sumergidas.", "Suturar el colgajo cubriendo totalmente la corona con una cadena oculta bajo la encía."], "ans": 0, "exp": "En la 'Exposición quirúrgica del canino: técnica abierta' (indicada en posiciones superficiales): se retira hueso de forma conservadora hasta descubrir corona suficiente, se reposiciona el colgajo apicalmente cuando corresponda para preservar encía queratinizada, y se informan los riesgos de recesión, pérdida de encía adherida, cicatriz, exposición excesiva y compromiso estético."}, {"tema": "Antibióticos: Efectos Adversos en Embarazo", "p": "69. En las diapositivas de antibióticos se advierte sobre un grupo farmacológico contraindicado en gestantes con la siguiente nota textual: 'Producirán al hijo: alteración de la coloración de los dientes, displasias óseas y dentarias; a la madre: hepatotoxicidad'. ¿A qué grupo de antibióticos corresponde esta advertencia y cuál es su mecanismo de acción?", "opts": ["Macrólidos (eritromicina/azitromicina); inhiben la síntesis proteica uniéndose a la subunidad 50S.", "Nitroimidazoles (metronidazol); generan radicales libres que fragmentan el ADN anaerobio.", "Tetraciclinas (como doxiciclina/tetraciclina); inhiben la síntesis proteica bacteriana uniéndose a la subunidad ribosómica 30S.", "Penicilinas naturales (penicilina G y V); inhiben la transpeptidación de la pared celular."], "ans": 2, "exp": "Las tetraciclinas atraviesan la barrera placentaria y se quelan con el calcio en huesos y dientes en formación, produciendo al hijo alteración de la coloración dental y displasias óseas y dentarias, y a la madre riesgo de hepatotoxicidad; actúan inhibiendo la síntesis proteica en la subunidad ribosómica 30S."}, {"tema": "Clasificación de suturas por filamentos", "p": "70. Además de su comportamiento de absorción (reabsorbibles vs no reabsorbibles), ¿cómo se clasifican las suturas según sus filamentos y en qué categoría se ubica el PGA?", "opts": ["Se clasifican en lisas y rugosas; el PGA es únicamente rugoso.", "Se clasifican en monofilamentos y multifilamentos; el PGA se presenta como Monofilamento y Trenzada.", "Se clasifican en naturales y sintéticas; el PGA es monofilamento no reabsorbible.", "Se clasifican en cortantes y romas; el PGA es multifilamento."], "ans": 1, "exp": "Por sus filamentos se clasifican en monofilamentos y multifilamentos. En la diapositiva específica de PGA se indica que es 'Monofilamento y Trenzada'."}, {"tema": "Cualidades de la sutura ideal", "p": "71. ¿Qué características definen la cualidad 'SEGURA' dentro de las 4 cualidades de la sutura ideal?", "opts": ["Que tenga elasticidad y flexibilidad elevadas.", "Que sea de color violeta y calibre 3-0.", "Que sea no tóxica, no alérgica, histocompatible y con mínima posibilidad de adherencia bacteriana.", "Que venga en carrete para ensartar en aguja de ojo simple."], "ans": 2, "exp": "Las 4 cualidades de la sutura ideal son: 1. Manejable (elasticidad/flexibilidad), 2. Segura (no tóxica, no alérgica, histocompatible, mínima adherencia bacteriana), 3. Fiable y predecible, y 4. Estéril."}, {"tema": "Caso Clínico: Complicaciones Intraoperatorias", "p": "72. CASO CLÍNICO 9: Durante la extracción quirúrgica de un tercer molar superior retenido en posición alta en un paciente adulto con neumatización sinusal y hueso debilitado, al aplicar vectores de luxación posteriores sin visión directa, la pieza se desplaza súbitamente hacia superior y se observa burbujeo de aire y sangre en el alveolo. ¿Qué dos complicaciones intraoperatorias ocurrieron y cuál es el protocolo inmediato?", "opts": ["Desplazamiento de la pieza y comunicación oroantral (además del riesgo de fractura de tuberosidad); reconocerla, evaluar el tamaño, evitar maniobras apicales/posteriores sin visión o que aumenten el defecto, y tratar según protocolo.", "Hemisección radicular accidental; colocar un punto simple sin hemostasia.", "Alveolitis seca y trismo; realizar irrigación con hipoclorito y dejar abierto.", "Fractura del cóndilo y lesión del nervio lingual; continuar empujando apicalmente con elevador recto."], "ans": 0, "exp": "Las complicaciones intraoperatorias incluyen: fractura de tuberosidad o mandíbula (en piezas profundas, hueso debilitado o raíces divergentes), desplazamiento de la pieza (prevenir controlando vectores y evitando maniobras apicales/posteriores sin visión) y comunicación oroantral (reconocer, evaluar tamaño y tratar según protocolo, evitando maniobras que aumenten el defecto)."}, {"tema": "Agujas quirúrgicas: Requisitos", "p": "73. ¿Qué tres propiedades físicas y químicas deben cumplir las agujas quirúrgicas para evitar la inoculación de microorganismos o cuerpos extraños en la herida?", "opts": ["Tener sección circular, color violeta y longitud mayor a 5 cm.", "Ser reabsorbibles, trenzadas y de calibre 4-0.", "Tener filo suficiente, la rigidez necesaria y ser resistentes a la corrosión.", "Flexibilidad extrema, punta roma y ojo francés."], "ans": 2, "exp": "La diapositiva 'Tipo de agujas' indica: 'Las agujas deben tener filo suficiente, la rigidez necesaria y deben ser resistente a la corrosión a fin de evitar la inoculación de microorganismos o cuerpos extraños en la herida.'"}, {"tema": "Agujas quirúrgicas: Clasificación por punta", "p": "74. Relacione correctamente el tipo de punta de aguja con su aplicación o frecuencia descrita en las diapositivas:", "opts": ["Punta cónica: tejidos resistentes como piel; Punta cortante: vasos sanguíneos.", "Punta de espátula o sable: poco frecuente; Punta de trócar o lanza: oftalmología.", "Punta de espátula o sable: se usa especialmente en oftalmología; Punta de trócar o de lanza: su uso es poco frecuente.", "Punta de trócar: peritoneo y pared intestinal; Punta cortante: oftalmología."], "ans": 2, "exp": "Punta cortante = piel y aponeurosis/fascias; Punta cónica/redonda = peritoneo, pared intestinal, vasos sanguíneos; Punta de espátula o sable = especialmente en oftalmología; Punta de trócar o de lanza = uso poco frecuente."}, {"tema": "Sutura continua simple: Técnica", "p": "75. Al realizar una sutura continua simple en una incisión amplia por exodoncias múltiples, ¿qué separación debe mantenerse entre cada lazada alterna y cómo se finaliza la sutura?", "opts": ["Separación de 0.5 mm pasando la aguja por el bucle previo; se finaliza en el centro de la herida.", "Separación de 2 a 3 mm entre cada lazada hasta alcanzar el extremo opuesto, finalizando con un nudo simple usando el último ojal.", "Separación de 10 a 15 mm entre lazadas; se finaliza cortando el hilo sin anudar.", "Separación de 5 a 10 mm paralelos en lingual; se finaliza con un punto en 8."], "ans": 1, "exp": "En la sutura continua simple se inicia con un nudo simple (idealmente distal), se continúan las lazadas de forma alterna manteniendo 2 a 3 mm entre cada lazada hasta el extremo opuesto, y se finaliza con un nudo simple usando el último ojal."}, {"tema": "Sutura continua simple: Indicaciones", "p": "76. ¿Cuál de las siguientes NO es una indicación de la sutura continua simple en cirugía bucal?", "opts": ["Regularización de rebordes óseos y zonas desdentadas donde la estética no es prioritaria.", "Cierre de incisiones largas o amplias (exodoncias múltiples, alveoloplastia, cirugía preprotésica).", "Zonas estéticas anteriores donde la prioridad absoluta es la precisión papilar individual.", "Cierre de grandes desgarros de mucosa yugal o labial."], "ans": 2, "exp": "Las indicaciones de la sutura continua simple incluyen explícitamente 'Zonas desdentadas donde la estética no es prioritaria', además de incisiones amplias, regularización de rebordes y grandes desgarros de mucosa yugal o labial."}, {"tema": "Caso Clínico: Complicaciones Posoperatorias", "p": "77. CASO CLÍNICO 10: Un paciente acude a control a las 72 horas de la extracción quirúrgica de un tercer molar inferior refiriendo dolor creciente e intenso que no cede con analgésicos habituales; al inspeccionar el alveolo se observa ausencia/desintegración del coágulo sanguíneo con paredes óseas expuestas, sin fiebre ni supuración purulenta. ¿Cuál es el diagnóstico posoperatorio y su manejo según las diapositivas?", "opts": ["Parestesia permanente del nervio alveolar inferior; realizar neurorrafia inmediata.", "Celulitis cervicofacial descendente; derivación hospitalaria urgente por sepsis.", "Dehiscencia por sutura de Nylon; prescribir corticoides intravenosos.", "Alveolitis (dolor creciente y coágulo ausente/desintegrado); requiere irrigación y analgesia local según protocolo."], "ans": 3, "exp": "La diapositiva 'Complicaciones posoperatorias' diferencia claramente: Alveolitis ('dolor creciente y coágulo ausente/desintegrado; irrigación y analgesia local según protocolo') frente a Infección ('fiebre, supuración, celulitis o empeoramiento progresivo requieren valoración y tratamiento dirigido')."}, {"tema": "Colgajos: Espesor del levantamiento", "p": "78. Según los principios de diseño de colgajo, ¿cómo debe levantarse el tejido mucoso respecto al periostio en exodoncia quirúrgica?", "opts": ["Separando cuidadosamente el epitelio del tejido conectivo (espesor parcial).", "Levantar el tejido junto con el periostio (en bloque), conformando un colgajo mucoperióstico de espesor total.", "Dejando el periostio adherido al hueso para evitar la osteotomía.", "Realizando el despegamiento únicamente con tijeras curvas."], "ans": 1, "exp": "Los principios de diseño de colgajo establecen: 'Levantar el tejido junto con el periostio (en bloque)' (colgajo mucoperióstico de espesor total)."}, {"tema": "Terceros molares: Planificación y cierre", "p": "79. En la etapa final de la secuencia quirúrgica de extracción de un tercer molar inferior, tras la luxación controlada y extracción por segmentos, ¿qué pasos secuenciales completan el procedimiento?", "opts": ["Colocación de cemento quirúrgico, cierre bajo máxima tensión y retiro de puntos a las 24 horas.", "Osteotomía adicional de la cortical lingual y colocación de drenaje rígido.", "Irrigación, revisión del alveolo y cierre sin tensión.", "Cauterización química del nervio alveolar inferior y sutura continua entrelazada."], "ans": 2, "exp": "El último paso de la secuencia quirúrgica del tercer molar inferior es: 'Luxación controlada, extracción por segmentos, irrigación, revisión del alveolo y cierre sin tensión.'"}, {"tema": "Caso Clínico: Infección Grave y Derivación Urgente", "p": "80. CASO CLÍNICO 11: Paciente masculino de 41 años con infección odontogénica originada en un segundo molar inferior acude con fiebre de 39.2 °C, trismus progresivo severo, elevación del piso de boca, dificultad para tragar (disfagia) y dificultad respiratoria incipiente (disnea). ¿Cuál es la conducta clínica obligatoria según la diapositiva 'Infección odontógena y profilaxis'?", "opts": ["Esperar 5 días a que la celulitis evolucione a un absceso fluctuante antes de intervenir.", "Realizar únicamente un raspado supragingival y aplicar enjuagues de clorhexidina.", "Prescribir amoxicilina oral por 7 días y citar en consulta externa en una semana.", "Derivación hospitalaria urgente inmediata, ya que disfagia, disnea, trismus progresivo, elevación del piso de boca, sepsis o extensión cervical requieren derivación urgente."], "ans": 3, "exp": "La diapositiva 'Infección odontógena y profilaxis' establece textualmente: 'Disfagia, disnea, trismus progresivo, elevación del piso de boca, sepsis o extensión cervical requieren derivación urgente.'"}, {"tema": "Dientes retenidos: Objetivos de aprendizaje", "p": "81. Según los objetivos de aprendizaje del módulo de dientes retenidos, ¿qué tres conceptos diagnósticos fundamentales deben definirse y distinguirse por sus implicaciones clínicas?", "opts": ["Agenesia, microdoncia y taurodontismo.", "Hemisección, bicuspidación y coronectomía.", "Retención, inclusión e impactación.", "Vasoconstricción, vasodilatación y remodelación."], "ans": 2, "exp": "El primer objetivo de aprendizaje establece: 'Definir retención, inclusión e impactación y distinguir sus implicaciones clínicas.'"}, {"tema": "Caso Clínico: Consentimiento y Ámbito Quirúrgico", "p": "82. CASO CLÍNICO 12: Antes de intervenir a un paciente ASA III con múltiples comorbilidades, medicación anticoagulante compleja y un tercer molar inferior profundamente impactado en íntima relación con el conducto dentario inferior, usted debe completar el proceso de consentimiento informado y selección del ámbito. ¿Qué elementos obligatorios exige la diapositiva correspondiente?", "opts": ["Garantizar al paciente por escrito que no existirá parestesia ni inflamación posoperatoria.", "Obtener únicamente una firma verbal sin registrar el estado neurosensorial previo.", "Omitir las consecuencias de no tratar para no generar ansiedad preoperatoria.", "Explicar diagnóstico, alternativas, beneficios, riesgos específicos (edad, anatomía, proximidad nerviosa, comorbilidades, medicación y complejidad) y consecuencias de no tratar; determinar si es apto para consulta ambulatoria o requiere entorno hospitalario/sedación especializada; establecer plan de analgesia, cuidados, contacto ante alarma y seguimiento; y registrar hallazgos, imágenes, decisión compartida, técnica y estado neurosensorial preoperatorio."], "ans": 3, "exp": "Estos son los 5 puntos exactos de la diapositiva 'Consentimiento informado y selección del ámbito' en Seguridad del Paciente."}, {"tema": "Infecciones Odontogénicas y Antibióticos", "p": "83. De acuerdo con la Tabla 16-1 ('Papel de las bacterias anaerobias en las infecciones odontogénicas' de Brook, Frazier y Gher) y los principios terapéuticos de las diapositivas, ¿cuál es la distribución microbiológica exacta de estas infecciones y qué papel cumple la antibioticoterapia frente al tratamiento odontológico causal?", "opts": ["Anaerobios exclusivamente 80%, aerobios 20%; el antibiótico solo se usa en abscesos fluctuantes sin drenaje.", "Anaerobios exclusivamente 50%, flora mixta anaerobia y aerobia 44% y aerobios exclusivamente 6%; la endodoncia de una pulpa necrótica o la extracción de la pieza dental debería resolver el problema, mientras que el tratamiento de antibiótico puede frenar la infección pero NO curarla.", "Flora mixta 70%, anaerobios 20% y aerobios 10%; el antibiótico sustituye la extracción dental.", "Aerobios exclusivamente 50%, flora mixta 44% y anaerobios exclusivamente 6%; el antibiótico cura definitivamente la infección sin necesidad de endodoncia."], "ans": 1, "exp": "Según la Tabla 16-1 (Brook et al.): Anaerobios exclusivamente = 50%, Flora mixta anaerobia y aerobia = 44%, Aerobios exclusivamente = 6%. Además, la diapositiva establece textualmente: 'La endodoncia de una pulpa necrótica o la extracción de la pieza dental debería resolver el problema. El tratamiento de antibiótico puede frenar la infección pero No curarla.'"}, {"tema": "Infecciones Odontogénicas: Celulitis vs Absceso", "p": "84. Observe el cuadro comparativo clínico entre 'Celulitis' y 'Absceso'. ¿Qué conjunto de características distingue con precisión a la celulitis frente al absceso?", "img": "celulitis_absceso", "opts": ["Celulitis: duración 0–3 días, dolor muy intenso y generalizado, bordes difusos, palpación indurada, sin pus, mayor grado de severidad y predominio de bacterias aerobias (mientras que el absceso dura 3–5 días, es localizado, circunscrito, fluctuante, con pus, menor severidad y anaerobias).", "No existen diferencias palpatorias ni bacteriológicas entre celulitis y absceso.", "Celulitis: duración 3–5 días, dolor localizado, bordes circunscritos, fluctuante, con pus, menor severidad y predominio de anaerobios.", "Celulitis: duración >10 días, indolora, fluctuante, con pus abundante y menor severidad."], "ans": 0, "exp": "Según la tabla comparativa: Celulitis = Duración 0–3 días, Dolor muy intenso y generalizado, Localización bordes difusos, Palpación indurado, Pus: No, Grado de severidad: Mayor, Bacterias: Aerobias. Absceso = Duración 3–5 días, Dolor localizado, Bordes circunscritos, Palpación fluctuante, Pus: Sí, Severidad: Menor, Bacterias: Anaerobias."}, {"tema": "Pacientes Sistémicos y ASA", "p": "85. Según la Clasificación ASA (I–VI) de la Sociedad Americana de Anestesiólogos, ¿cómo se diferencia un paciente ASA II de un paciente ASA III y cuál es la limitación fundamental de este sistema?", "opts": ["ASA II presenta enfermedad sistémica grave con amenaza constante para la vida; ASA III es un paciente moribundo; ASA reemplaza la valoración anestésica.", "ASA II requiere hospitalización obligatoria; ASA III nunca requiere consulta médica previa.", "ASA II es un paciente sano sin enfermedad sistémica; ASA III es un paciente con muerte encefálica para donación ('E').", "ASA II tiene enfermedad sistémica leve o bien controlada sin limitación funcional importante (ej. HTA o diabetes controladas), mientras que ASA III presenta enfermedad sistémica grave o control subóptimo con limitación funcional (ej. EPOC significativa o enfermedad renal avanzada); además, ASA describe el estado físico pero NO reemplaza la evaluación del riesgo del procedimiento ni la valoración anestésica."], "ans": 3, "exp": "ASA I = sano; ASA II = enfermedad sistémica leve/bien controlada sin limitación funcional (HTA/diabetes controladas); ASA III = enfermedad sistémica grave o control subóptimo con limitación funcional (EPOC significativa, enfermedad renal avanzada); ASA IV = amenaza constante para la vida; ASA V = moribundo; ASA VI = muerte encefálica ('E' = emergencia). ASA describe el estado físico y no reemplaza la evaluación del riesgo del procedimiento ni la valoración anestésica."}, {"tema": "Umbrales Preoperatorios", "p": "86. De acuerdo con la 'Tabla rápida: umbrales orientativos' en pacientes con enfermedades sistémicas, ¿cuál es la conducta correcta ante un paciente anticoagulado con warfarina y qué cifra de plaquetas se considera objetivo práctico para cirugía dentoalveolar de mayor riesgo?", "opts": ["El INR no tiene relevancia si la HbA1c es <8%.", "Proceder normalmente con INR ≥4 aplicando solo compresión digital; diferir cirugía si las plaquetas son <120.000/µL.", "Suspender siempre la warfarina 7 días antes sin consultar; plaquetas >150.000/µL como mínimo absoluto.", "Con warfarina, un INR <4 según SDCEP permite la mayoría de tratamientos dentales con hemostasia local, mientras que con INR ≥4 se debe posponer la cirugía invasiva electiva y contactar al médico; las plaquetas >50.000/µL son el objetivo práctico frecuente para cirugía dentoalveolar de mayor riesgo."], "ans": 3, "exp": "Según la tabla rápida: Warfarina con INR <4 (SDCEP) permite la mayoría de tratamientos dentales con hemostasia local; INR ≥4 requiere posponer cirugía invasiva electiva y contactar al médico. Plaquetas >50.000/µL es objetivo práctico frecuente para cirugía dentoalveolar de mayor riesgo (ANC <1.000/µL suele diferir electiva; <500/µL neutropenia grave)."}, {"tema": "Umbrales Preoperatorios", "p": "87. En el manejo perioperatorio de un paciente diabético o hipertenso según los umbrales orientativos, ¿qué valores obligan a corregir antes de proceder o a realizar evaluación urgente según clínica?", "opts": ["Glucemia perioperatoria de referencia: 100–180 mg/dL, requiriendo corregir hipoglucemia (<70 mg/dL) antes de proceder (HbA1c objetivo ADA <8% sin cancelar solo por HbA1c sin evaluación integral); presión arterial >180 sistólica o >109–110 diastólica exige evaluación urgente según clínica.", "Glucemia >120 mg/dL contraindica anestesia local; presión >140/90 requiere posponer siempre.", "Glucemia <140 mg/dL obliga a cancelar; presión <160/100 requiere urgencia hospitalaria.", "HbA1c >6.5% obliga a diferir cualquier exodoncia simple por 6 meses."], "ans": 0, "exp": "Glucemia de referencia: 100–180 mg/dL (<70 mg/dL requiere corregir hipoglucemia antes de proceder). HbA1c objetivo ADA <8% (no cancelar solo por HbA1c sin evaluación integral). Presión arterial: <160/100 generalmente sin modificación en estable; >160/100 confirmada valorar antes de electiva; >180 sistólica o >109–110 diastólica requiere evaluación urgente según clínica."}, {"tema": "Anemia y Protocolo de Decisión", "p": "88. Respecto a la evaluación preoperatoria de la anemia y el 'Protocolo de decisión' en cirugía oral, ¿qué valor de hemoglobina justifica valoración individual y cuándo corresponde 'CONSULTAR' frente a 'POSPONER/DERIVAR'?", "opts": ["Hb <10 g/dL requiere transfusión; POSPONER/DERIVAR ante cualquier paciente ASA II.", "No existe umbral orientativo de hemoglobina ni criterios para consultar.", "Hb <8 g/dL suele justificar valoración individual (especialmente con síntomas o cardiopatía); CONSULTAR aplica ante ASA III complejo, resultados límite, citopenias, hepatopatía, quimioterapia, anticoagulación compleja o riesgo cardiaco significativo, mientras que POSPONER/DERIVAR aplica ante descompensación aguda, hipoglucemia no corregida, sospecha de cetoacidosis, crisis hipertensiva o coagulopatía grave no planificada.", "Hb <12 g/dL obliga a posponer; CONSULTAR ante crisis hipertensiva."], "ans": 2, "exp": "Hb <8 g/dL justifica valoración individual especialmente con síntomas o cardiopatía. CONSULTAR: ASA III complejo, resultados límite, citopenias, hepatopatía, quimioterapia, anticoagulación compleja o riesgo cardiaco significativo. POSPONER/DERIVAR: descompensación aguda, síntomas de emergencia, hipoglucemia no corregida, sospecha de cetoacidosis, crisis hipertensiva o coagulopatía grave no planificada."}, {"tema": "Suturas: Seda y Respuesta Hística", "p": "89. De acuerdo con las diapositivas sobre 'Seda' y 'Respuesta hística a materiales de sutura', ¿qué combinación de propiedades caracteriza a la seda y qué relación existe entre tiempo de cicatrización y selección del material?", "opts": ["La seda es trenzada, de origen natural y no reabsorbible, fácil de manipular y difícil de desatar por ser multifilamento, pero produce reacción inflamatoria aguda y degradación progresiva de fibras; tiempo de cicatrización corto -> material absorbible, tiempo largo -> material no absorbible.", "La seda es de color violeta y se reabsorbe por hidrólisis en 56 días.", "La seda es monofilamento sintética sin reacción inflamatoria; tiempo de cicatrización corto -> material no absorbible.", "La seda está contraindicada en implantes y cirugía periodontal; tiempo corto -> seda trenzada."], "ans": 0, "exp": "La seda es trenzada, natural, no reabsorbible, color negro o blanco, fácil de manipular, difícil de desatar (multifilamento), sufre degradación progresiva (pérdida gradual de tensión) y causa reacción inflamatoria aguda; indicada en cirugía oral, periodontal e implantes, y contraindicada en hipersensibilidad a la seda. Respuesta hística: cicatrización corta -> absorbible; cicatrización larga -> no absorbible."}, {"tema": "Curvatura de Agujas y Nudo de Sostén", "p": "90. Observe el esquema de curvatura de agujas quirúrgicas (3/8, 1/2 y 5/8 circular). ¿Cuál es la curvatura más común en odontología, cuál se emplea en espacio restringido/autoinjertos de tejido blando, y qué maniobra se recomienda en el primer seminudo del 'Nudo de sostén'?", "img": "curvatura_agujas", "opts": ["5/8 circular es la más común en odontología; 3/8 circular es para espacio restringido; en el nudo de sostén se recomienda dar una sola vuelta.", "3/8 circular es la más común en odontología; 1/2 circular se usa en espacio restringido y autoinjertos de tejido blando; en el primer seminudo del nudo de sostén se recomienda dar dos vueltas (nudo doble de cirujano) alrededor del portaagujas para asegurar que el nudo no se desate.", "1/2 circular es la más común en odontología; 5/8 circular es para autoinjertos; el primer seminudo se hace sin cruzar las manos.", "Todas las curvaturas tienen idéntica indicación; el nudo de sostén deja un cabo libre de 15 cm."], "ans": 1, "exp": "Según la diapositiva: 3/8 circular = más común en odontología; 1/2 circular = espacio restringido y autoinjertos de tejido blando. En el 'Nudo de sostén', se deja un extremo corto de 4–5 cm, se dan vueltas en sentido horario alrededor del portaagujas y en el primer seminudo se recomienda realizar dos vueltas (nudo doble de cirujano) para asegurar que no se desate."}, {"tema": "Disección y Colgajo Semilunar", "p": "91. Durante la disección del colgajo mucoperióstico, ¿qué instrumentos específicos se utilizan para levantar el colgajo y para sostenerlo/protegerlo, y cuáles son las 4 desventajas del colgajo semilunar?", "opts": ["Se levanta con el periostótomo de Freer sin desgarrar tejidos blandos y se sostiene/protege con el separador de Minnesota o de Farabeuf; las 4 desventajas del colgajo semilunar son: 1) incisión sobre el defecto óseo por mal cálculo, 2) dificulta aproximación/sutura por ausencia de puntos de referencia específicos, 3) acceso y visualización limitada, y 4) tendencia a supurar.", "Se levanta con pinza Adson y se sostiene con portaagujas; el colgajo semilunar ofrece acceso ilimitado.", "Se levanta con bisturí #15 y se sostiene con pinza hemostática; el semilunar tiene puntos de referencia papilares exactos.", "Se levanta con tijeras curvas y se sostiene con separador de Weider; nunca tiende a supurar."], "ans": 0, "exp": "Disección del colgajo: 1) Con periostótomo de Freer se levanta el colgajo mucoperióstico sin desgarrar; 2) Se sostiene y protege con separador de Minnesota o de Farabeuf. Desventajas del colgajo semilunar: 1) posibilidad de incisión justo sobre defecto óseo por mal cálculo, 2) dificulta aproximación y sutura por ausencia de puntos de referencia específicos, 3) acceso y visualización limitada, 4) tendencia a supurar."}, {"tema": "Colgajos Palatinos: Y, Doble Y y Rotado", "p": "92. Observe la ilustración de los colgajos palatinos (Figura 5a y 5b). ¿Cómo se diferencian la incisión en forma de Y, la incisión en doble Y y el colgajo palatino pediculado?", "img": "colgajos_palatinos", "opts": ["La incisión en Y es para grandes exostosis y lesiona la arteria palatina mayor; la doble Y es para pequeñas exostosis.", "El colgajo palatino pediculado excluye intencionalmente los vasos del foramen palatino mayor.", "Ambos colgajos en Y se trazan en el fondo del vestíbulo labial.", "La incisión en Y (línea media + dos incisiones anterolaterales anteriores a los caninos) se indica en pequeñas exostosis; la incisión en doble Y (añade dos incisiones pósterolaterales) se usa en exostosis largas preservando la rama mayor de la arteria palatina mayor; el colgajo palatino pediculado se rota posterobucalmente incluyendo los vasos del foramen palatino mayor en pacientes edéntulos."], "ans": 3, "exp": "Incisión en Y (5a): línea media palatina + dos incisiones anterolaterales anteriores a caninos, para pequeñas exostosis. Incisión en doble Y (5b): exostosis largas, añade dos incisiones pósterolaterales diseñadas para no dañar la rama mayor de la arteria palatina mayor. Colgajo palatino pediculado (6b): usado en edéntulos para mantener profundidad vestibular, rotado posterobucalmente incluyendo siempre los vasos del foramen palatino mayor."}, {"tema": "Caninos Retenidos: Técnica Cerrada", "p": "93. En la exposición quirúrgica de un canino retenido mediante 'técnica cerrada', ¿en qué tipo de caninos es preferible, cómo se maneja el colgajo y cuál es la perla clínica sobre la dirección inicial de tracción ortodóncica?", "opts": ["Preferible en caninos profundos o altos donde se busca preservar arquitectura mucogingival; se elimina hueso mínimo para adherir botón/cadena, se reposiciona y sutura el colgajo dejando la cadena accesible sin tensión, y la dirección inicial de tracción debe alejar la corona de raíces vecinas antes de llevarla al arco.", "Preferible cuando existe anquilosis confirmada; no requiere coordinación con el ortodoncista.", "Se realiza osteotomía radical de toda la tabla vestibular y cierre por segunda intención.", "Preferible en caninos superficiales gingivales; se deja la corona expuesta al medio oral; traccionar directamente hacia el arco desde el primer día."], "ans": 0, "exp": "Técnica cerrada en caninos: preferible en caninos profundos o altos para preservar arquitectura mucogingival; eliminar hueso mínimo para adherir botón/cadena, reposicionar y suturar el colgajo dejando la cadena accesible sin tensión ni interferencia. Perla clínica: 'La dirección inicial de tracción importa: alejar la corona de raíces vecinas antes de llevarla al arco.'"}, {"tema": "Checklist de Seguridad Preoperatoria", "p": "94. De acuerdo con el 'Checklist de seguridad' para pacientes con enfermedades sistémicas en cirugía oral, ¿qué acción es obligatoria respecto a los medicamentos habituales del paciente?", "opts": ["Medicamentos conciliados; no se ha suspendido nada sin plan (junto con ASA documentado, signos vitales repetidos cuando corresponde, laboratorios recientes interpretados en contexto y consentimiento informado).", "Omitir la conciliación medicamentosa si el procedimiento dura menos de 30 minutos.", "Duplicar la dosis de insulina matutina antes de la anestesia local.", "Suspender todos los anticoagulantes y antihipertensivos 48 horas antes sin excepción."], "ans": 0, "exp": "El Checklist de seguridad establece textualmente: 'Medicamentos conciliados; no se ha suspendido nada sin plan', además de diagnóstico/procedimiento definido, ASA documentado, signos vitales repetidos cuando corresponde, laboratorios recientes interpretados en contexto, plan de anestesia/hemostasia/analgesia y consentimiento informado."}, {"tema": "Terceros molares: Riesgo neurológico", "p": "95. Además de la parestesia temporal o permanente del nervio alveolar inferior, ¿qué otro nervio debe incluirse explícitamente al informar el riesgo neurológico en la cirugía del tercer molar inferior?", "opts": ["Nervio lingual.", "Nervio nasopalatino.", "Nervio infraorbitario.", "Nervio palatino mayor."], "ans": 0, "exp": "La diapositiva 'Tercer molar inferior: evaluación de riesgo neurológico' indica textualmente: 'Informar riesgo de parestesia temporal o permanente del nervio alveolar inferior y lesión del nervio lingual.'"}, {"tema": "Colgajos en terceros molares", "p": "96. Al diseñar un colgajo triangular para extraer un tercer molar inferior retenido, ¿dónde se ubica la descarga vertical y qué tres riesgos deben evitarse al trazarla?", "opts": ["Descarga mesial; evitar descargas que comprometan papilas, vascularización o estructuras anatómicas.", "Dos descargas paralelas en el piso de boca; evitar la arteria angular.", "Descarga distal hacia la amígdala; evitar lesionar la úvula, el paladar blando y el conducto de Stenon.", "Descarga lingual vertical; evitar el frenillo labial superior."], "ans": 0, "exp": "En 'Tercer molar inferior: colgajos y odontosección': 'Colgajo triangular: descarga mesial cuando se necesita mayor visibilidad y movilidad del colgajo. Evitar descargas que comprometan papilas, vascularización o estructuras anatómicas.'"}, {"tema": "Técnicas de sutura: Selección clínica", "p": "97. Tras una exodoncia múltiple con alveoloplastia extensa en un reborde desdentado inferior, usted desea cerrar la herida de manera rápida, distribuyendo uniformemente la tensión y minimizando los nudos que retienen placa. ¿Qué dos técnicas de sutura continua son aplicables en incisiones amplias?", "opts": ["Sutura de ojo simple y sutura en U.", "Sutura continua simple y sutura continua entrelazada (cruzada/en ojal/festoneada).", "Punto de Wolff y punto de Boris.", "Punto simple y punto en 8."], "ans": 1, "exp": "Las suturas continuas (ininterrumpidas), tanto la continua simple como la continua entrelazada, están indicadas para cerrar incisiones largas o amplias (exodoncias múltiples, alveoloplastia, cirugía preprotésica, regularización de rebordes)."}, {"tema": "Instrumental de sutura: Identificación", "p": "98. Observe la imagen de la tabla de 'Instrumentos para sutura'. ¿Qué instrumento se utiliza específicamente para 'Manejo delicado de colgajos' y cuál para 'Perforar el tejido'?", "img": "instrumentos_sutura", "opts": ["Pinzas para tejido (pinza Adson) para manejo delicado de colgajos; Aguja de sutura para perforar el tejido.", "Porta agujas para colgajos; Pinza Adson para perforar el tejido.", "Tijeras curvas para colgajos; Pinzas hemostáticas para perforar el tejido.", "Tijeras postoperatorias para colgajos; Porta agujas para perforar el tejido."], "ans": 0, "exp": "Según la tabla de instrumentos: Pinzas para tejido (pinza Adson) = Manejo delicado de colgajos; Porta Agujas = Sujetar la aguja; Aguja de Sutura = Perforar el tejido; Pinzas Hemostáticas = Cortar flujo sanguíneo; Tijeras Curvas = Remover tejido/suturas; Tijeras Postoperatorias = Remover suturas."}, {"tema": "Dientes retenidos: Retención vs Cronología", "p": "99. Un paciente de 10 años presenta los caninos maxilares permanentes aún sin erupcionar en la arcada, sin signos radiográficos de patología ni obstrucción mecánica. Según la perla clínica de epidemiología, ¿cuál es el criterio correcto?", "opts": ["Realizar exposición quirúrgica y tracción ortodóncica de urgencia.", "No asumir que toda pieza no erupcionada es patológica: la edad dental, la cronología eruptiva y el desarrollo radicular importan.", "Diagnosticar impactación patológica inmediata y programar exodoncia.", "Indicar coronectomía preventiva bilateral."], "ans": 1, "exp": "La perla clínica de epidemiología señala: 'No asumir que toda pieza no erupcionada es patológica: edad dental, cronología y desarrollo radicular importan.'"}, {"tema": "Síntesis integradora: Cirugía Oral", "p": "100. Integrando todos los módulos estudiados: si realiza una exodoncia quirúrgica de un premolar inferior retenido mediante un colgajo triangular mucoperióstico con osteotomía conservadora, ¿qué combinación de principios técnicos garantiza el éxito biológico y cicatricial?", "opts": ["Colgajo mucoperióstico en bloque con base más ancha que el borde libre e incisión vertical entre concavidades óseas (abarcando 2 piezas por lado), irrigación constante durante osteotomía, odontosección si reduce trauma, hemostasia y cierre sin tensión con sutura fina (3-0 o 4-0) logrando buena coaptación sin espacios muertos.", "Incisión en doble Y vestibular, uso de aguja de espátula oftalmológica y retiro de sutura a las 6 horas.", "Incisión vertical sobre prominencia ósea, osteotomía sin irrigación, fuerza elevada con botador y sutura bajo máxima tensión con calibre 1.", "Colgajo de espesor parcial sin periostio, base estrecha, luxación ciega y cierre por segunda intención sin suturas."], "ans": 0, "exp": "Esta opción integra fielmente todos los principios de los PDFs: colgajo en bloque (mucoperióstico) con base amplia, descarga entre concavidades óseas y extensión de 2 piezas por lado, vía de salida conservadora con irrigación continua sin fuerza excesiva, cierre sin tensión con calibre 3-0/4-0 y coaptación sin espacios muertos."}];
+    const OPEN_QUESTIONS = [{"tema": "Respuesta Abierta • Cicatrización y Suturas", "p": "101. Explique fisiopatológicamente qué ocurre durante la Fase I (inflamatoria) de la cicatrización (mencionando la secuencia vascular y los mediadores químicos liberados por los leucocitos) y cómo influye la elección entre sutura absorbible y no absorbible según el tiempo de cicatrización del tejido.", "keywords": ["vasoconstricción", "vasodilatación", "histamina", "prostaglandinas", "3 a 5 días", "absorbible", "no absorbible"], "model": "En la Fase I (inflamatoria, duración normal de 3 a 5 días si no hay factores externos que la prolonguen), ocurre inicialmente una vasoconstricción por tono vascular normal que reduce el flujo y favorece la coagulación. Minutos después, los leucocitos elaboran histamina y prostaglandinas E1 y E2, provocando vasodilatación y apertura de espacios endoteliales para la extravasación de plasma y migración leucocitaria. Según la respuesta hística, si el tiempo de cicatrización es corto se indica material absorbible, mientras que si requiere tiempo largo se emplea material no absorbible."}, {"tema": "Respuesta Abierta • Materiales de Sutura", "p": "102. Compare clínicamente el Catgut Simple, el Ácido Poliglicólico (PGA) y el Monofilamento de Nylon en cuanto a: origen, tiempo de mantenimiento de fuerza tensil o reabsorción, reacción tisular y una contraindicación específica de cada uno.", "keywords": ["submucosa", "5 a 7 días", "hidrólisis", "56", "70 días", "tensión muscular", "4", "5 nudos", "permanente"], "model": "• Catgut Simple: origen natural (submucosa de intestino delgado animal), mantiene fuerza tensora 5 a 7 días, inicio de reabsorción enzimática en 3 a 5 días, favorece reacción tisular/infección local; contraindicado en hipersensibilidad al colágeno o al cromo.\n• PGA: sintético (monofilamento/trenzada, violeta), pierde 35% de fuerza a las 2 semanas y 60% a las 3 semanas, se reabsorbe por hidrólisis entre 56 y 70 días, reacción mínima; contraindicado cuando se requiere aproximación extendida de los tejidos.\n• Monofilamento de Nylon: sintético no reabsorbible, reacción inflamatoria aguda mínima, rígido (requiere 4 o 5 nudos para no desatarse); contraindicado en zonas donde se requiera retención permanente de la fuerza de tensión (por hidrólisis progresiva)."}, {"tema": "Respuesta Abierta • Agujas y Técnicas de Sutura", "p": "103. ¿Por qué la aguja de corte reverso es la más utilizada en periodoncia mientras que la aguja convencional está contraindicada en odontología? Además, describa la diferencia técnica entre el punto en 8 y el punto colchonero horizontal (punto en U / Wolff / Boris).", "keywords": ["tercero", "dentro", "desgarre", "corte reverso", "mesiovestibular", "distolingual", "evertir", "5–10 mm"], "model": "La aguja convencional tiene el tercer lado cortante en el interior de la curvatura, por lo que no se usa en odontología ante el riesgo de desgarrar el tejido; la de corte reverso ubica el filo en la cara externa. Respecto a técnicas: el punto en 8 cruza el hilo diagonalmente sobre la superficie de la herida (mesiovestibular → distolingual → mesiolingual → distovestibular) logrando compresión hemostática y reteniendo material en el alveolo; el colchonero horizontal (en U, Wolff o Boris) realiza dos pasadas paralelas reentrando a 5–10 mm en lingual/palatino, repartiendo la tensión y logrando evertir los bordes en heridas sin soporte óseo o bajo tensión."}, {"tema": "Respuesta Abierta • Diseño de Colgajos", "p": "104. Enumere los principios biomecánicos y anatómicos fundamentales para diseñar un colgajo mucoperióstico exitoso (base, ubicación de incisiones verticales, extensión mínima y plano de levantamiento) y explique cómo se previene lesionar la arteria palatina mayor en exostosis palatinas extensas.", "keywords": ["base", "ancha", "concavidades", "prominencias", "dos piezas", "periostio", "doble Y", "arteria palatina mayor"], "model": "1) Base más ancha que el borde libre para garantizar vascularización; 2) Incisiones verticales ubicadas entre concavidades óseas y jamás sobre prominencias o salientes óseas; 3) Extensión mínima de dos piezas dentales a cada lado de la lesión; 4) Levantar el tejido junto con el periostio (en bloque) usando periostótomo de Freer. Para exostosis palatinas largas se emplea el colgajo resultante de una incisión en doble Y (incisión media + dos anterolaterales + dos pósterolaterales) diseñada específicamente para no dañar la rama mayor de la arteria palatina mayor."}, {"tema": "Respuesta Abierta • Cirugía Radicular Conservadora", "p": "105. Establezca la diferencia quirúrgica y protésica entre hemisección, bicuspidación y amputación radicular en un primer molar inferior, e indique los tres grupos de contraindicaciones de estos procedimientos.", "keywords": ["bifurcación", "bicuspidación", "premolares", "amputación", "corona", "ostectomía", "periodontal", "paciente"], "model": "• Hemisección: se divide la corona en dos partes unidas a la raíz mesial y distal cortando en la bifurcación y se extrae el fragmento comprometido.\n• Bicuspidación: se realiza esa misma sección en la bifurcación pero NO se extrae ninguno de los dos fragmentos, separándolos como dos premolares con fines protésicos.\n• Amputación radicular: se conserva toda la corona íntegra unida a una raíz (generalmente la mesial en primeros molares inferiores, limitando al máximo la ostectomía para no perder soporte óseo) y se secciona y extrae la otra raíz.\n• Contraindicaciones: 1) Problemas de la raíz a conservar (corta/fina, obstáculos endodóncicos insuperables, pérdida ósea extensa); 2) Criterio periodontal (afectación de bifurcación, movilidad muy importante); 3) Problemas del paciente (mala higiene bucal o sistémicos)."}, {"tema": "Respuesta Abierta • Caso Clínico: Tercer Molar Inferior", "p": "106. CASO CLÍNICO DE DESARROLLO: Acude un paciente de 23 años con pericoronaritis recurrente en el tercer molar inferior derecho. En la radiografía panorámica observa oscurecimiento radicular y desviación de la cortical superior del conducto dentario inferior. Detalle paso a paso su protocolo diagnóstico, de consentimiento y quirúrgico (incluyendo manejo de riesgo neurológico y opción de coronectomía).", "keywords": ["CBCT", "parestesia", "lingual", "coronectomía", "vital", "migración", "vestibular", "irrigación"], "model": "1) Imagenología: ante signos panorámicos de relación íntima (oscurecimiento radicular, desviación/interrupción de corticales), valorar CBCT si el resultado puede modificar la técnica quirúrgica.\n2) Consentimiento informado: informar explícitamente riesgo de parestesia temporal o permanente del nervio alveolar inferior y lesión del nervio lingual.\n3) Alternativa conservadora: si existe contacto estrecho con el conducto y diente vital, valorar coronectomía explicando migración radicular, infección, seguimiento y posible cirugía secundaria.\n4) Secuencia quirúrgica si se extrae: colgajo mucoperióstico (envolvente o triangular con descarga mesial sin comprometer papilas/vascularización) protegiendo tejidos linguales, osteotomía conservadora vestibular y distal con irrigación abundante y continua, odontosección planificada para reducir fuerza y sacrificio óseo, revisión del alveolo y cierre sin tensión."}, {"tema": "Respuesta Abierta • Caso Clínico: Canino Maxilar Retenido", "p": "107. CASO CLÍNICO DE DESARROLLO: Paciente de 13 años presenta persistencia del canino temporal superior izquierdo, ausencia de eminencia canina vestibular e inclinación del incisivo lateral. El CBCT confirma canino retenido alto con ápice favorable y sin anquilosis, pero próximo a la raíz del lateral. Explique qué técnica de exposición quirúrgica seleccionaría (abierta vs cerrada), cómo protegería el incisivo lateral durante la tracción inicial y qué escenarios obligarían a extraer el canino permanente.", "keywords": ["técnica cerrada", "mucogingival", "alejar", "raíces vecinas", "anquilosis", "dilaceración", "histopatológico"], "model": "Al tratarse de un canino alto/profundo se prefiere la técnica cerrada para preservar la arquitectura mucogingival: se elimina hueso mínimo para adherir botón/cadena, se reposiciona y sutura el colgajo dejando la cadena accesible sin tensión. Perla clínica: la dirección inicial de tracción debe alejar la corona de las raíces vecinas (incisivo lateral) antes de llevarla al arco. La extracción del canino permanente nunca es primera opción si es conservable, pero se considera ante anquilosis confirmada, dilaceración severa, posición extrema o daño adyacente no manejable (enviando el tejido folicular a estudio histopatológico si está indicado)."}, {"tema": "Respuesta Abierta • Caso Clínico: Paciente Anticoagulado y Diabético", "p": "108. CASO CLÍNICO DE DESARROLLO: Paciente de 65 años (ASA III) con fibrilación auricular anticoagulado con warfarina y diabetes tipo 2 acude para extracción quirúrgica. Sus laboratorios del día muestran: INR 3.2, glucemia capilar 64 mg/dL, HbA1c 7.9%, plaquetas 85.000/µL y presión arterial 148/88 mmHg. Analice cada parámetro según los umbrales orientativos y defina qué acción inmediata debe ejecutar antes de iniciar la cirugía.", "keywords": ["64 mg/dL", "hipoglucemia", "<70", "INR <4", "hemostasia local", "50.000", "no suspender"], "model": "• Glucemia (64 mg/dL): está en hipoglucemia (<70 mg/dL); es obligatorio corregir la hipoglucemia antes de iniciar el procedimiento (rango de referencia: 100–180 mg/dL).\n• Warfarina (INR 3.2): al ser INR <4 (según SDCEP), permite realizar la mayoría de tratamientos dentales sin suspender la warfarina, aplicando medidas rigurosas de hemostasia local.\n• HbA1c (7.9%): cumple el objetivo preoperatorio ADA (<8%).\n• Plaquetas (85.000/µL): supera el objetivo práctico (>50.000/µL) para cirugía dentoalveolar.\n• Presión arterial (148/88 mmHg): está <160/100 mmHg, permitiendo atención en paciente estable."}, {"tema": "Respuesta Abierta • Caso Clínico: Dolor Neuropático y Neuralgia del Trigémino", "p": "109. CASO CLÍNICO DE DESARROLLO: Paciente femenina de 54 años consulta por episodios paroxísticos de dolor facial lancinante, eléctrico e impredecible en la hemicara derecha desencadenados por el roce leve al lavarse la cara (alodinia), con examen neurológico normal. Explique: 1) Cómo diferencia este cuadro del dolor nociceptivo; 2) Qué estudio de neuroimagen exige el protocolo AAN/EFNS; 3) Cuál es el tratamiento farmacológico de primera, segunda y tercera línea (con dosis de primera línea); y 4) Qué opciones quirúrgicas existen si fracasan al menos 3 ensayos farmacológicos.", "keywords": ["MRI", "MRA", "carbamazepina", "400", "1200", "oxcarbazepina", "lamotrigina", "baclofeno", "gabapentina", "descompresión microvascular", "gamma knife"], "model": "1) Diferenciación: dolor neuropático (lesión o disfunción del SN según IASP) con descriptores lancinante/urente/punzante, alodinia (dolor ante estímulo táctil no doloroso), paroxismos impredecibles e irradiación distal (a diferencia del nociceptivo agudo/palpitante por daño tisular).\n2) Neuroimagen: MRI cerebral con angiorresonancia (MRA) para descartar NT sintomática (lesión desmielinizante, tumor de fosa posterior o malformación vascular).\n3) Farmacoterapia AAN/EFNS: Primera línea = Carbamazepina (Nivel A, 400–1200 mg/día) y Oxcarbazepina (Nivel B, 900–1800 mg/día); Segunda línea (Nivel C) = Lamotrigina, Baclofeno y Pimozida; Tercera línea = Gabapentina (subunidad α2δ canales Ca tipo N), Pregabalina, Topiramato, Levetiracetam y Toxina Botulínica.\n4) Opciones quirúrgicas (tras fallo de ≥3 fármacos): Descompresión microvascular (craneotomía retrosigmoidea en pacientes sanos con compresión vascular; 90% alivio inicial, 73% a 5 años), rizotomía percutánea (ancianos) y radiocirugía Gamma Knife (70–90 Gy; 69% sin dolor a 1 año, 52% a 3 años)."}, {"tema": "Respuesta Abierta • Caso Clínico: Infecciones Odontogénicas y Antibióticos", "p": "110. CASO CLÍNICO DE DESARROLLO: Paciente acude con absceso odontogénico submandibular fluctuante de 6 días de evolución. Analice: 1) Diferencias clínicas y bacteriológicas entre fase de celulitis y fase de absceso (incluyendo patógenos principales de Sakamoto et al.); 2) Los 2 factores anatómicos que determinan la localización de la infección; 3) Mecanismo de acción de las penicilinas y los 4 mecanismos de resistencia bacteriana; y 4) Por qué el antibiótico no sustituye al drenaje quirúrgico y tratamiento causal.", "keywords": ["0-3 días", "indurado", "fluctuante", "Prevotella", "grosor", "inserciones musculares", "transpeptidación", "PBP", "beta-lactamasas", "frenar", "curarla"], "model": "1) Celulitis vs Absceso: Celulitis (0–3 días, dolor muy intenso/generalizado, bordes difusos, indurado, sin pus, mayor severidad, aerobias); Absceso (3–5/5–7 días, dolor localizado, bordes circunscritos, fluctuante, con pus, menor severidad, anaerobias: Prevotella spp. 74%, Grupo S. milleri 65%, Peptostreptococcus spp. 65%, Fusobacterium spp. 52% según Sakamoto et al.).\n2) Factores de localización: grosor del hueso que rodea el ápice dental y relación con las inserciones musculares.\n3) Penicilinas y resistencia: inhiben la reacción de transpeptidación en la síntesis de la pared celular bacteriana. Resistencia bacteriana: bombeo activo fuera de la célula (eflujo), modificación de PBP, modificación del locus ribosómico e inactivación enzimática por beta-lactamasas.\n4) Principio terapéutico: el antibiótico puede frenar la infección pero NO curarla; es indispensable eliminar el foco (endodoncia o extracción) y drenar el pus."}];
+
+    let activeQuestions = RAW_QUESTIONS.map((q, idx) => ({ ...q, originalIndex: idx }));
+    const userAnswers = {};
+    const openScores = {};
+
+    const containerEl = document.getElementById("questions-container");
+    const openContainerEl = document.getElementById("open-questions-container");
+    const topicFilterEl = document.getElementById("topic-filter");
+    const searchInputEl = document.getElementById("search-input");
+    const instantModeEl = document.getElementById("instant-mode");
+    const summaryModalEl = document.getElementById("summary-modal");
+
+    function initTopics() {
+      const topics = [...new Set(RAW_QUESTIONS.map(q => q.tema))];
+      topics.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = t;
+        topicFilterEl.appendChild(opt);
+      });
+    }
+
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      let mcCorrect = 0;
+      answeredKeys.forEach(origIdx => {
+        const q = RAW_QUESTIONS[Number(origIdx)];
+        if (userAnswers[origIdx] === q.ans) mcCorrect++;
+      });
+
+      const openEvalKeys = Object.keys(openScores);
+      let openPoints = 0;
+      openEvalKeys.forEach(k => { openPoints += openScores[k]; });
+
+      document.getElementById("stat-answered").textContent = answeredKeys.length;
+      document.getElementById("stat-correct").textContent = mcCorrect;
+      document.getElementById("stat-open").textContent = openEvalKeys.length;
+
+      // Nota sobre 10.0: 100 pts opción múltiple + 10 pts abiertas = 110 pts totales
+      const totalObtained = mcCorrect + openPoints;
+      const grade = ((totalObtained / 110) * 10).toFixed(2);
+      document.getElementById("stat-grade").textContent = grade;
+    }
+
+    function evaluateSingleCard(origIdx, forceShow = false) {
+      const q = RAW_QUESTIONS[origIdx];
+      const card = document.getElementById(`qcard-${origIdx}`);
+      if (!card) return;
+
+      const selected = userAnswers[origIdx];
+      const expBox = document.getElementById(`exp-${origIdx}`);
+      const statusEl = document.getElementById(`status-${origIdx}`);
+      const letters = ["a", "b", "c", "d"];
+
+      card.classList.remove("is-correct", "is-incorrect");
+      expBox.classList.remove("visible", "ok", "err");
+      statusEl.textContent = "";
+
+      for (let i = 0; i < 4; i++) {
+        const label = document.getElementById(`optlabel-${origIdx}-${i}`);
+        if (label) label.classList.remove("opt-right", "opt-wrong");
+      }
+
+      if (selected === undefined && !forceShow) return;
+      if (!instantModeEl.checked && !forceShow) return;
+
+      const rightLabel = document.getElementById(`optlabel-${origIdx}-${q.ans}`);
+      if (rightLabel) rightLabel.classList.add("opt-right");
+
+      if (selected === q.ans) {
+        card.classList.add("is-correct");
+        statusEl.textContent = "✓ Correcta";
+        statusEl.style.color = "var(--ok-text)";
+        expBox.classList.add("visible", "ok");
+        expBox.innerHTML = `<strong>¡Respuesta correcta (${letters[q.ans]})!</strong> ${q.exp}`;
+      } else {
+        card.classList.add("is-incorrect");
+        if (selected !== undefined) {
+          const wrongLabel = document.getElementById(`optlabel-${origIdx}-${selected}`);
+          if (wrongLabel) wrongLabel.classList.add("opt-wrong");
+          statusEl.textContent = `✗ Incorrecta (Elegiste ${letters[selected]})`;
+          expBox.innerHTML = `<strong>Incorrecto.</strong> La opción <strong>${letters[selected]})</strong> no corresponde a lo establecido en el material de cátedra. La respuesta correcta es <strong>${letters[q.ans]}) ${q.opts[q.ans]}</strong>.<br><br><strong>Fundamento:</strong> ${q.exp}`;
+        } else {
+          statusEl.textContent = "⚠ Sin responder";
+          expBox.innerHTML = `<strong>Pregunta sin responder.</strong> La respuesta correcta es <strong>${letters[q.ans]}) ${q.opts[q.ans]}</strong>.<br><br><strong>Fundamento:</strong> ${q.exp}`;
+        }
+        statusEl.style.color = "var(--err-text)";
+        expBox.classList.add("visible", "err");
+      }
+    }
+
+    function renderQuestions() {
+      containerEl.innerHTML = "";
+      const letters = ["a", "b", "c", "d"];
+
+      activeQuestions.forEach((q, displayIdx) => {
+        const origIdx = q.originalIndex;
+        const isCase = q.tema.startsWith("Caso Clínico");
+        const card = document.createElement("article");
+        card.className = `q-card ${isCase ? "is-case" : ""}`;
+        card.id = `qcard-${origIdx}`;
+        card.dataset.tema = q.tema;
+        card.dataset.iscase = isCase ? "1" : "0";
+        card.dataset.search = (q.p + " " + q.opts.join(" ") + " " + q.tema).toLowerCase();
+
+        const figureHtml = q.img && ILLUSTRATIONS[q.img]
+          ? `<figure class="q-figure">${ILLUSTRATIONS[q.img]}</figure>`
+          : "";
+
+        const cleanTitle = q.p.replace(/^\d+\.\s*/, `${displayIdx + 1}. `);
+
+        const optsHtml = q.opts.map((optText, i) => {
+          const checked = userAnswers[origIdx] === i ? "checked" : "";
+          return `
+            <label class="opt-item" id="optlabel-${origIdx}-${i}" for="radio-${origIdx}-${i}">
+              <input type="radio" name="q_${origIdx}" id="radio-${origIdx}-${i}" value="${i}" ${checked} />
+              <span class="opt-letter">${letters[i]})</span>
+              <span>${optText}</span>
+            </label>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-badge ${isCase ? "case-badge" : ""}">${q.tema}</span>
+            <span class="q-status" id="status-${origIdx}"></span>
+          </div>
+          <p class="q-text">${cleanTitle}</p>
+          ${figureHtml}
+          <div class="options-list">${optsHtml}</div>
+          <div class="explanation-box" id="exp-${origIdx}"></div>
+        `;
+
+        containerEl.appendChild(card);
+
+        for (let i = 0; i < 4; i++) {
+          const radio = document.getElementById(`radio-${origIdx}-${i}`);
+          radio.addEventListener("change", () => {
+            userAnswers[origIdx] = i;
+            updateStats();
+            evaluateSingleCard(origIdx, false);
+          });
+        }
+
+        if (userAnswers[origIdx] !== undefined) {
+          evaluateSingleCard(origIdx, false);
+        }
+      });
+
+      applyFilters();
+    }
+
+    function normalizeText(str) {
+      return str.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    }
+
+    function evaluateOpenQuestion(idx) {
+      const oq = OPEN_QUESTIONS[idx];
+      const textarea = document.getElementById(`open-text-${idx}`);
+      const kwContainer = document.getElementById(`open-kw-${idx}`);
+      const modelBox = document.getElementById(`open-model-${idx}`);
+      const statusEl = document.getElementById(`open-status-${idx}`);
+      const card = document.getElementById(`opencard-${idx}`);
+
+      const userNorm = normalizeText(textarea.value.trim());
+      let hits = 0;
+      kwContainer.innerHTML = "";
+
+      oq.keywords.forEach(kw => {
+        const kwNorm = normalizeText(kw);
+        const found = userNorm.includes(kwNorm);
+        if (found) hits++;
+        const pill = document.createElement("span");
+        pill.className = `kw-pill ${found ? "kw-hit" : "kw-miss"}`;
+        pill.textContent = `${found ? "✓" : "✗"} ${kw}`;
+        kwContainer.appendChild(pill);
+      });
+
+      const ratio = hits / oq.keywords.length;
+      openScores[idx] = ratio;
+      updateStats();
+
+      card.classList.remove("is-correct", "is-incorrect");
+      if (ratio >= 0.6) {
+        card.classList.add("is-correct");
+        statusEl.textContent = `✓ Conceptos clave cubiertos: ${hits}/${oq.keywords.length} (${Math.round(ratio * 100)}%)`;
+        statusEl.style.color = "var(--ok-text)";
+      } else {
+        card.classList.add("is-incorrect");
+        statusEl.textContent = `⚠ Conceptos clave cubiertos: ${hits}/${oq.keywords.length} (${Math.round(ratio * 100)}%)`;
+        statusEl.style.color = "var(--err-text)";
+      }
+
+      modelBox.classList.add("visible", "model-ans");
+      modelBox.innerHTML = `<strong>Respuesta Modelo de Cátedra (USAM):</strong>
+${oq.model}`;
+    }
+
+    function renderOpenQuestions() {
+      openContainerEl.innerHTML = "";
+      OPEN_QUESTIONS.forEach((oq, idx) => {
+        const isCase = oq.p.includes("CASO CLÍNICO");
+        const card = document.createElement("article");
+        card.className = `q-card is-open ${isCase ? "is-case" : ""}`;
+        card.id = `opencard-${idx}`;
+        card.dataset.iscase = isCase ? "1" : "0";
+        card.dataset.search = (oq.p + " " + oq.tema + " " + oq.model).toLowerCase();
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-badge open-badge">${oq.tema}</span>
+            <span class="q-status" id="open-status-${idx}"></span>
+          </div>
+          <p class="q-text">${oq.p}</p>
+          <textarea class="open-input" id="open-text-${idx}" placeholder="Escribe aquí tu análisis clínico o desarrollo teórico fundamentado en las diapositivas..."></textarea>
+          <div class="open-controls">
+            <button type="button" class="btn-amber" id="btn-eval-open-${idx}">Evaluar Respuesta Abierta</button>
+          </div>
+          <div class="kw-pills" id="open-kw-${idx}"></div>
+          <div class="explanation-box" id="open-model-${idx}"></div>
+        `;
+        openContainerEl.appendChild(card);
+
+        document.getElementById(`btn-eval-open-${idx}`).addEventListener("click", () => {
+          evaluateOpenQuestion(idx);
+        });
+      });
+    }
+
+    function applyFilters() {
+      const selectedTopic = topicFilterEl.value;
+      const query = searchInputEl.value.trim().toLowerCase();
+      const openHeader = document.getElementById("open-section-header");
+
+      document.querySelectorAll("#questions-container .q-card").forEach(card => {
+        let matchTopic = false;
+        if (selectedTopic === "ALL") matchTopic = true;
+        else if (selectedTopic === "ONLY_CASES") matchTopic = card.dataset.iscase === "1";
+        else if (selectedTopic === "ONLY_OPEN") matchTopic = false;
+        else matchTopic = card.dataset.tema === selectedTopic;
+
+        const matchText = !query || card.dataset.search.includes(query);
+        card.classList.toggle("hidden-card", !(matchTopic && matchText));
+      });
+
+      let visibleOpen = 0;
+      document.querySelectorAll("#open-questions-container .q-card").forEach(card => {
+        let matchOpen = (selectedTopic === "ALL" || selectedTopic === "ONLY_OPEN" || (selectedTopic === "ONLY_CASES" && card.dataset.iscase === "1"));
+        const matchText = !query || card.dataset.search.includes(query);
+        const show = matchOpen && matchText;
+        card.classList.toggle("hidden-card", !show);
+        if (show) visibleOpen++;
+      });
+
+      openHeader.classList.toggle("hidden-card", visibleOpen === 0);
+    }
+
+    document.getElementById("btn-grade-all").addEventListener("click", () => {
+      let mcCorrect = 0;
+      RAW_QUESTIONS.forEach((q, origIdx) => {
+        if (userAnswers[origIdx] === q.ans) mcCorrect++;
+        evaluateSingleCard(origIdx, true);
+      });
+
+      let openPoints = 0;
+      OPEN_QUESTIONS.forEach((_, idx) => {
+        evaluateOpenQuestion(idx);
+        openPoints += (openScores[idx] || 0);
+      });
+
+      const totalObtained = mcCorrect + openPoints;
+      const grade = ((totalObtained / 110) * 10).toFixed(2);
+      document.getElementById("final-grade-text").textContent = `${grade} / 10.00`;
+      document.getElementById("final-stats-text").textContent = `Opción Múltiple: ${mcCorrect}/100 aciertos • Respuestas Abiertas: ${openPoints.toFixed(1)}/10.0 pts`;
+
+      const fb = document.getElementById("final-feedback-text");
+      if (grade >= 9.0) {
+        fb.textContent = "¡Nota sobresaliente! Dominas tanto la teoría quirúrgica como el análisis de casos clínicos complejos.";
+      } else if (grade >= 7.0) {
+        fb.textContent = "¡Aprobado con buen nivel! Revisa los literales marcados en rojo y los conceptos clave faltantes en las preguntas abiertas.";
+      } else {
+        fb.textContent = "Nota inferior a 7.0. Repasa los fundamentos de cada caso clínico y vuelve a intentarlo mezclando preguntas y literales.";
+      }
+
+      summaryModalEl.classList.add("visible");
+      summaryModalEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    function shuffleOptionsForAll() {
+      RAW_QUESTIONS.forEach((q, origIdx) => {
+        if (userAnswers[origIdx] !== undefined) return;
+        const correctText = q.opts[q.ans];
+        for (let i = q.opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [q.opts[i], q.opts[j]] = [q.opts[j], q.opts[i]];
+        }
+        q.ans = q.opts.indexOf(correctText);
+      });
+    }
+
+    document.getElementById("btn-shuffle").addEventListener("click", () => {
+      shuffleOptionsForAll();
+      for (let i = activeQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+      }
+      renderQuestions();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      for (const k in userAnswers) delete userAnswers[k];
+      for (const k in openScores) delete openScores[k];
+      summaryModalEl.classList.remove("visible");
+      activeQuestions = RAW_QUESTIONS.map((q, idx) => ({ ...q, originalIndex: idx }));
+      updateStats();
+      renderQuestions();
+      renderOpenQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    topicFilterEl.addEventListener("change", applyFilters);
+    searchInputEl.addEventListener("input", applyFilters);
+
+    initTopics();
+    renderQuestions();
+    renderOpenQuestions();
+  </script>
+</body>
+</html>
